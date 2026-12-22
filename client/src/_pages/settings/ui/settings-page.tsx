@@ -2,6 +2,7 @@ import { getBudgets } from '@/entities/budget';
 import { CategoryIcon, getCategories, type Category } from '@/entities/category';
 import { getMonthlyTotals } from '@/entities/statistics';
 import { CreateCategoryForm } from '@/features/create-category';
+import { DeleteCategoryButton } from '@/features/delete-category';
 import { BudgetForm } from '@/features/edit-budgets';
 import { currentMonth, formatMonthName } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
@@ -12,9 +13,13 @@ function CategoryList({ title, categories }: { title: string; categories: Catego
       <h3 className="font-bold">{title}</h3>
       <ul className="mt-1 divide-y divide-line">
         {categories.map((category) => (
-          <li key={category.id} className="flex items-center gap-3 py-2.5">
+          <li key={category.id} className="flex items-center gap-3 py-1">
             <CategoryIcon name={category.name} />
-            <span className="min-w-0 break-words">{category.name}</span>
+            <span className="min-w-0 flex-1 break-words">{category.name}</span>
+            <DeleteCategoryButton
+              category={category}
+              others={categories.filter(({ id }) => id !== category.id)}
+            />
           </li>
         ))}
       </ul>
@@ -42,7 +47,7 @@ export async function SettingsPage() {
       </Card>
       <Card title="Categories" description="Used for new transactions, limits and charts">
         <CreateCategoryForm categories={categories} />
-        <div className="mt-8 grid grid-cols-2 gap-x-8">
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
           <CategoryList title="Expenses" categories={expenseCategories} />
           <CategoryList
             title="Income"

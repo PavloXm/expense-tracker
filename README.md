@@ -37,7 +37,7 @@ client/
     _app/         глобальні стилі, спільна обгортка сторінок
     _pages/       overview, transactions, analytics, settings
     widgets/      header, summary-cards, spending-calendar, budget-overview, expense-charts
-    features/     transaction-form, delete-transaction, edit-budgets, create-category, switch-currency
+    features/     transaction-form, delete-transaction, edit-budgets, create-category, delete-category, switch-currency
     entities/     transaction, category, budget, statistics
     shared/       api, config, currency, lib, ui
 ```
@@ -51,6 +51,7 @@ client/
 | GET | `/health` | Перевірка роботи сервера |
 | GET | `/api/categories` | Категорії |
 | POST | `/api/categories` | Створити категорію |
+| DELETE | `/api/categories/:id?move_to=:otherId` | Видалити категорію, а її операції перенести в іншу |
 | GET | `/api/transactions?month=2026-12&limit=50&offset=0` | Операції. Необов'язкові фільтри: `month`, `search` (у нотатках), `category_id` |
 | GET | `/api/transactions/summary` | Баланс, доходи, витрати |
 | GET | `/api/transactions/extremes?month=2026-12` | Найбільші й найменші операції. Без `month` за весь час |
