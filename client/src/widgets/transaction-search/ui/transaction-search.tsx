@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
-import type { Category } from '@/entities/category';
+import { CategoryIcon, type Category } from '@/entities/category';
 import {
   getTransactions,
   MAX_PAGE_SIZE,
@@ -131,8 +131,9 @@ export function TransactionSearch({ categories }: { categories: Category[] }) {
             transactions={results.transactions}
             emptyText="Nothing found."
             showDate
+            renderIcon={({ category }) => <CategoryIcon name={category.name} />}
             renderAction={({ occurred_on }) => (
-              <Link href={`/?day=${occurred_on}`} className="py-1 text-sm text-slate-600 underline">
+              <Link href={`/?day=${occurred_on}`} className="py-1 text-sm text-teal-700 underline hover:text-teal-900">
                 Open day
               </Link>
             )}

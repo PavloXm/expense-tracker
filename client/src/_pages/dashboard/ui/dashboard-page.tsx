@@ -13,6 +13,8 @@ import { TransactionSearch } from '@/widgets/transaction-search';
 import { DayPlanner } from './day-planner';
 
 const CHART_MONTHS = 6;
+/** Так починаються нотатки операцій із supabase/test-data.sql. */
+const TEST_NOTE_PREFIX = '[test]';
 
 interface Props {
   searchParams: Promise<{ month?: string | string[]; day?: string | string[] }>;
@@ -25,7 +27,7 @@ export async function DashboardPage({ searchParams }: Props) {
   const month = isMonth(requestedMonth) ? requestedMonth : defaultMonth;
   const previousMonth = addMonths(month, -1);
 
-  const [summary, categories, budgets, transactions, totals, days, previousDays, olderDays] =
+  const [summary, categories, budgets, transactions, totals, days, previousDays, olderDays, testTransactions] =
     await Promise.all([
       getTransactionSummary(),
       getCategories(),
@@ -35,6 +37,7 @@ export async function DashboardPage({ searchParams }: Props) {
       getDailyExpenses(month),
       getDailyExpenses(previousMonth),
       getDailyExpenses(addMonths(month, -2)),
+      getTransactions({ search: TEST_NOTE_PREFIX, limit: 1 }),
     ]);
 
   const monthEnd = addDays(`${addMonths(month, 1)}-01`, -1);
@@ -59,7 +62,7 @@ export async function DashboardPage({ searchParams }: Props) {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 p-4 sm:p-8">
-      <Header />
+      <Header isDemo={testTransactions.length > 0} />
       <SummaryCards
         balance={summary.balance}
         income={income}

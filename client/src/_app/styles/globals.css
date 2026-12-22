@@ -1,5 +1,17 @@
 @import 'tailwindcss';
 
+/* Точні відтінки головного кольору: стандартні в Tailwind 4 трохи яскравіші. */
+@theme {
+  --color-teal-100: #ccfbf1;
+  --color-teal-300: #5eead4;
+  --color-teal-700: #0f766e;
+}
+
+/* Рамка фокуса в головному кольорі. */
+:focus-visible {
+  @apply outline-2 outline-offset-1 outline-teal-700;
+}
+
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
 }

@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { AXIS_TICK, GRID_COLOR, INCOME_COLOR, PREVIOUS_COLOR } from '@/shared/config/chart';
+import { ACCENT_COLOR, AXIS_TICK, GRID_COLOR, PREVIOUS_COLOR } from '@/shared/config/chart';
 import { formatMoney, formatRoundMoney } from '@/shared/lib/format';
 
 export interface CumulativePoint {
@@ -60,7 +60,7 @@ export function CumulativeLine({ data, currentName, previousName }: Props) {
         <Line
           dataKey="current"
           name={currentName}
-          stroke={INCOME_COLOR}
+          stroke={ACCENT_COLOR}
           strokeWidth={2}
           dot={false}
           isAnimationActive={false}

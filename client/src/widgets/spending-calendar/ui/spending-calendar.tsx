@@ -7,9 +7,9 @@ import { Card } from '@/shared/ui/card';
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const LEVELS = [
-  { from: 200, label: '€200 and over', className: 'bg-red-300' },
-  { from: 100, label: '€100 to €200', className: 'bg-yellow-200' },
-  { from: 0, label: 'under €100', className: 'bg-green-200' },
+  { from: 200, label: '€200 and over', className: 'bg-teal-700 text-white' },
+  { from: 100, label: '€100 to €200', className: 'bg-teal-300' },
+  { from: 0, label: 'under €100', className: 'bg-teal-100' },
 ];
 
 const levelOf = (total: number) => LEVELS.find((level) => total >= level.from);
@@ -89,9 +89,9 @@ export function SpendingCalendar({ month, today, days, selectedDate, onSelect }:
                 aria-pressed={date === selectedDate}
                 aria-label={`${formatDate(date)}${status}`}
                 aria-current={date === today ? 'date' : undefined}
-                className={`flex h-14 w-full cursor-pointer flex-col justify-between rounded-md p-1 text-xs outline-offset-1 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-blue-600 sm:p-1.5 ${
+                className={`flex h-14 w-full cursor-pointer flex-col justify-between rounded-md p-1 text-xs hover:brightness-95 sm:p-1.5 ${
                   total ? levelOf(total)?.className : emptyClass
-                } ${date === selectedDate ? 'ring-2 ring-slate-900' : ''}`}
+                } ${date === selectedDate ? 'ring-2 ring-teal-700 ring-offset-2' : ''}`}
               >
                 <span className={`self-start ${date === today ? 'font-bold underline underline-offset-2' : ''}`}>{index + 1}</span>
                 {total !== undefined && (

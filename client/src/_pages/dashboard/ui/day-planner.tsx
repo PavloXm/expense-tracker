@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useRef, useState } from 'react';
-import type { Category } from '@/entities/category';
+import { CategoryIcon, type Category } from '@/entities/category';
 import type { DailyTotal } from '@/entities/statistics';
 import { TransactionList, type Transaction } from '@/entities/transaction';
 import { DeleteTransactionButton, UndoDelete } from '@/features/delete-transaction';
@@ -80,12 +80,13 @@ export function DayPlanner({ month, today, defaultDate, days, categories, transa
           <TransactionList
             transactions={transactions.filter(({ occurred_on }) => occurred_on === date)}
             emptyText="No transactions on this day."
+            renderIcon={({ category }) => <CategoryIcon name={category.name} />}
             renderAction={(transaction) => (
               <span className="flex gap-3">
                 <button
                   type="button"
                   onClick={() => startEditing(transaction)}
-                  className="py-1 text-sm text-slate-600 underline hover:text-slate-900"
+                  className="py-1 text-sm text-teal-700 underline hover:text-teal-900"
                 >
                   Edit
                 </button>
