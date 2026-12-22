@@ -50,6 +50,7 @@ client/
 | --- | --- | --- |
 | GET | `/health` | Перевірка роботи сервера |
 | GET | `/api/categories` | Категорії |
+| POST | `/api/categories` | Створити категорію |
 | GET | `/api/transactions?month=2026-12&limit=50&offset=0` | Операції. Необов'язкові фільтри: `month`, `search` (у нотатках), `category_id` |
 | GET | `/api/transactions/summary` | Баланс, доходи, витрати |
 | POST | `/api/transactions` | Створити операцію |
