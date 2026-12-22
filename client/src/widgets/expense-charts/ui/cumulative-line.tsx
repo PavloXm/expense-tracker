@@ -39,6 +39,9 @@ export function CumulativeLine({ data, currentName, previousName }: Props) {
           width={64}
         />
         <Tooltip
+          offset={16}
+          contentStyle={{ padding: '6px 10px', fontSize: 12, borderRadius: 8 }}
+          itemStyle={{ padding: 0 }}
           labelFormatter={(day) => `Day ${day}`}
           formatter={(value) => formatMoney(Number(value))}
         />

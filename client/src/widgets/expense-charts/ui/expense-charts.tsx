@@ -5,9 +5,8 @@ import { formatMoney, sumMoney } from '@/shared/lib/format';
 import { addMonths, formatMonth } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
 import { DataTable } from '@/shared/ui/data-table';
-import { compareCumulative } from '../model/cumulative';
 import { CategoryPie } from './category-pie';
-import { CumulativeLine } from './cumulative-line';
+import { MonthComparison } from './month-comparison';
 import { MonthlyBars } from './monthly-bars';
 
 interface Props {
@@ -42,8 +41,6 @@ export function ExpenseCharts({ month, months, categories, totals, days, previou
     expense: sumOf(target, 'expense'),
   }));
 
-  const previousMonth = addMonths(month, -1);
-
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Card title="Expenses by category" description={formatMonth(month)}>
@@ -53,16 +50,13 @@ export function ExpenseCharts({ month, months, categories, totals, days, previou
           <p className="text-sm text-slate-600">No expenses this month.</p>
         )}
       </Card>
-      <Card title="Running total for the month" description="Expenses compared with the previous month">
-        <CumulativeLine
-          data={compareCumulative(
-            { month, days },
-            { month: previousMonth, days: previousDays },
-          )}
-          currentName={formatMonth(month)}
-          previousName={formatMonth(previousMonth)}
-        />
-      </Card>
+      <MonthComparison
+        key={month}
+        month={month}
+        previousMonth={addMonths(month, -1)}
+        days={days}
+        previousDays={previousDays}
+      />
       <div className="min-w-0 lg:col-span-2">
         <Card title="Income and expenses" description={`Last ${months.length} months`}>
           <MonthlyBars data={monthTotals} />
