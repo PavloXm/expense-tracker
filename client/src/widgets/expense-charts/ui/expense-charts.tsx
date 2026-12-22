@@ -1,11 +1,10 @@
 import type { Category } from '@/entities/category';
 import type { DailyTotal, MonthlyCategoryTotal } from '@/entities/statistics';
-import { CATEGORY_COLORS, FALLBACK_COLOR } from '@/shared/config/chart';
 import { formatMoney, sumMoney } from '@/shared/lib/format';
 import { addMonths, formatMonth } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
 import { DataTable } from '@/shared/ui/data-table';
-import { CategoryPie } from './category-pie';
+import { CategoryExpenses } from './category-expenses';
 import { MonthComparison } from './month-comparison';
 import { MonthlyBars } from './monthly-bars';
 
@@ -21,16 +20,6 @@ interface Props {
 }
 
 export function ExpenseCharts({ month, months, categories, totals, days, previousDays }: Props) {
-  const expenses = totals.filter((row) => row.month === month && row.kind === 'expense');
-  const slices = categories
-    .map((category, index) => ({
-      name: category.name,
-      value: expenses.find((row) => row.category_id === category.id)?.total ?? 0,
-      fill: CATEGORY_COLORS[index] ?? FALLBACK_COLOR,
-    }))
-    .filter((slice) => slice.value > 0)
-    .sort((a, b) => b.value - a.value);
-
   const sumOf = (target: string, kind: 'income' | 'expense') =>
     sumMoney(
       totals.filter((row) => row.month === target && row.kind === kind).map((row) => row.total),
@@ -43,15 +32,15 @@ export function ExpenseCharts({ month, months, categories, totals, days, previou
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <Card title="Expenses by category" description={formatMonth(month)}>
-        {slices.length > 0 ? (
-          <CategoryPie slices={slices} total={sumMoney(slices.map((slice) => slice.value))} />
-        ) : (
-          <p className="text-sm text-slate-600">No expenses this month.</p>
-        )}
-      </Card>
+      <CategoryExpenses
+        key={`categories-${month}`}
+        month={month}
+        months={months}
+        categories={categories}
+        totals={totals}
+      />
       <MonthComparison
-        key={month}
+        key={`comparison-${month}`}
         month={month}
         previousMonth={addMonths(month, -1)}
         days={days}
