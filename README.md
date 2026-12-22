@@ -49,9 +49,9 @@ client/
 | Метод | Шлях | Опис |
 | --- | --- | --- |
 | GET | `/health` | Перевірка роботи сервера |
-| GET | `/api/categories` | Категорії |
-| POST | `/api/categories` | Створити категорію |
-| DELETE | `/api/categories/:id?move_to=:otherId` | Видалити категорію, а її операції перенести в іншу |
+| GET | `/api/categories` | Категорії, разом із видаленими (`is_archived`) |
+| POST | `/api/categories` | Створити категорію або повернути видалену |
+| DELETE | `/api/categories/:id` | Видалити категорію. Старі операції її зберігають |
 | GET | `/api/transactions?month=2026-12&limit=50&offset=0` | Операції. Необов'язкові фільтри: `month`, `search` (у нотатках), `category_id` |
 | GET | `/api/transactions/summary` | Баланс, доходи, витрати |
 | GET | `/api/transactions/extremes?month=2026-12` | Найбільші й найменші операції. Без `month` за весь час |

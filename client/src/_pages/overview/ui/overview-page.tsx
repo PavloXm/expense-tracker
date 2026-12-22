@@ -28,9 +28,9 @@ export async function OverviewPage() {
         <MonthCategories month={month} categories={expenseCategories} totals={totals} />
         <BudgetOverview
           month={month}
-          categories={expenseCategories.toSorted(
-            (a, b) => (spent[b.id] ?? 0) - (spent[a.id] ?? 0),
-          )}
+          categories={expenseCategories
+            .filter((category) => !category.is_archived)
+            .sort((a, b) => (spent[b.id] ?? 0) - (spent[a.id] ?? 0))}
           budgets={budgets}
           spent={spent}
         />

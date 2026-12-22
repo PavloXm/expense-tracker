@@ -1,11 +1,12 @@
 import { apiRequest } from '@/shared/api/http';
 import type { Category } from '../model/types';
 
+/** Усі категорії, разом із видаленими. */
 export const getCategories = () => apiRequest<Category[]>('/categories');
 
-export const createCategory = (body: Omit<Category, 'id'>) =>
+export const createCategory = (body: Omit<Category, 'id' | 'is_archived'>) =>
   apiRequest<Category>('/categories', { method: 'POST', body });
 
-/** Операції категорії переходять до `moveTo`. Без нього видаляється лише порожня категорія. */
-export const deleteCategory = (id: string, moveTo?: string) =>
-  apiRequest<void>(`/categories/${id}${moveTo ? `?move_to=${moveTo}` : ''}`, { method: 'DELETE' });
+/** Старі операції зберігають видалену категорію. */
+export const deleteCategory = (id: string) =>
+  apiRequest<void>(`/categories/${id}`, { method: 'DELETE' });

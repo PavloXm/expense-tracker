@@ -2,33 +2,20 @@
 
 import { Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { deleteCategory, type Category } from '@/entities/category';
 import { Button } from '@/shared/ui/button';
-import { Field, Select } from '@/shared/ui/field';
 import { Modal } from '@/shared/ui/modal';
 
-interface Props {
-  category: Category;
-  /** Інші категорії того самого типу, куди можна перенести операції. */
-  others: Category[];
-}
-
-/** Загальна категорія підходить для перенесення найкраще. */
-const findDefaultTarget = (categories: Category[]) =>
-  categories.find(({ name }) => name.startsWith('Other')) ?? categories.at(0);
-
-export function DeleteCategoryButton({ category, others }: Props) {
+export function DeleteCategoryButton({ category }: { category: Category }) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState<'idle' | 'pending' | 'failed'>('idle');
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const target = new FormData(event.currentTarget).get('move_to');
+  async function handleDelete() {
     setStatus('pending');
     try {
-      await deleteCategory(category.id, target ? String(target) : undefined);
+      await deleteCategory(category.id);
       setIsOpen(false);
       router.refresh();
     } catch (cause) {
@@ -52,43 +39,30 @@ export function DeleteCategoryButton({ category, others }: Props) {
       </button>
       {isOpen && (
         <Modal title={`Delete “${category.name}”?`} onClose={() => setIsOpen(false)}>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {others.length > 0 ? (
-              <>
-                <p>
-                  Your transactions stay. If this category has any, they move to the one you choose.
-                  {category.kind === 'expense' && ' Its monthly limit is removed.'}
-                </p>
-                <Field label="Move transactions to">
-                  <Select name="move_to" defaultValue={findDefaultTarget(others)?.id}>
-                    {others.map(({ id, name }) => (
-                      <option key={id} value={id}>
-                        {name}
-                      </option>
-                    ))}
-                  </Select>
-                </Field>
-              </>
-            ) : (
-              <p>
-                This is the only category of its type, so it can be deleted only if it has no
-                transactions.
-              </p>
-            )}
+          <div className="space-y-4">
+            <p>
+              You will not be able to choose it for new transactions
+              {category.kind === 'expense' && ', and its monthly limit is removed'}. Existing
+              transactions and analytics stay as they are.
+            </p>
             {status === 'failed' && (
               <p role="alert" className="text-sm text-alert">
                 Could not delete the category. Please try again.
               </p>
             )}
             <div className="flex gap-3">
-              <Button type="submit" disabled={status === 'pending'} className="h-11 flex-1">
+              <Button
+                onClick={handleDelete}
+                disabled={status === 'pending'}
+                className="h-11 flex-1"
+              >
                 Delete category
               </Button>
               <Button variant="secondary" onClick={() => setIsOpen(false)} className="h-11">
                 Cancel
               </Button>
             </div>
-          </form>
+          </div>
         </Modal>
       )}
     </>

@@ -16,10 +16,7 @@ function CategoryList({ title, categories }: { title: string; categories: Catego
           <li key={category.id} className="flex items-center gap-3 py-1">
             <CategoryIcon name={category.name} />
             <span className="min-w-0 flex-1 break-words">{category.name}</span>
-            <DeleteCategoryButton
-              category={category}
-              others={categories.filter(({ id }) => id !== category.id)}
-            />
+            <DeleteCategoryButton category={category} />
           </li>
         ))}
       </ul>
@@ -29,11 +26,12 @@ function CategoryList({ title, categories }: { title: string; categories: Catego
 
 export async function SettingsPage() {
   const month = currentMonth();
-  const [categories, budgets, totals] = await Promise.all([
+  const [allCategories, budgets, totals] = await Promise.all([
     getCategories(),
     getBudgets(),
     getMonthlyTotals(month, 1),
   ]);
+  const categories = allCategories.filter((category) => !category.is_archived);
   const expenseCategories = categories.filter((category) => category.kind === 'expense');
 
   return (

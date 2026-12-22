@@ -17,6 +17,7 @@ import { controlClass, Field, Select } from '@/shared/ui/field';
 const NEW_CATEGORY = 'new';
 
 interface Props {
+  /** Усі категорії. Видалені форма не пропонує. */
   categories: Category[];
   /** Початкова дата нової операції у форматі YYYY-MM-DD. */
   date: string;
@@ -37,13 +38,18 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
 
+  // Видалена категорія доступна лише операції, яка вже до неї належить.
+  const available = categories.filter(
+    (category) => !category.is_archived || category.id === transaction?.category.id,
+  );
+
   /** Повертає id вибраної категорії, а нову спершу створює. */
   async function resolveCategory(form: FormData) {
     const selected = String(form.get('category_id'));
     if (selected !== NEW_CATEGORY) return selected;
 
     const name = String(form.get('category_name')).trim();
-    const existing = [...categories, ...created].find(
+    const existing = [...available, ...created].find(
       (category) =>
         category.kind === kind && category.name.toLowerCase() === name.toLowerCase(),
     );
@@ -123,7 +129,7 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
             defaultValue={transaction?.kind === kind ? transaction.category.id : undefined}
             onChange={(event) => setIsNewCategory(event.target.value === NEW_CATEGORY)}
           >
-            {categories
+            {available
               .filter((category) => category.kind === kind)
               .map((category) => (
                 <option key={category.id} value={category.id}>
