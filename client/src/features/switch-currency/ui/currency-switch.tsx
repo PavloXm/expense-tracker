@@ -6,7 +6,7 @@ import { useMoney } from '@/shared/currency/context';
 const LABELS = { EUR: '€ EUR', UAH: '₴ UAH', USD: '$ USD' };
 
 export function CurrencySwitch() {
-  const { currency, rates, setCurrency, formatMoney } = useMoney();
+  const { currency, rates, setCurrency } = useMoney();
 
   return (
     <div className="space-y-1">
@@ -31,9 +31,6 @@ export function CurrencySwitch() {
         ))}
       </div>
       {!rates && <p className="text-sm text-slate-600">Exchange rates are unavailable.</p>}
-      {rates && currency !== BASE_CURRENCY && (
-        <p className="text-sm text-slate-600">€1 = {formatMoney(1)}, NBU rate</p>
-      )}
     </div>
   );
 }
