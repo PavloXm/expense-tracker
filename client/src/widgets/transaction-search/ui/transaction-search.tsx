@@ -5,27 +5,15 @@ import { useState, type FormEvent } from 'react';
 import { CategoryIcon, type Category } from '@/entities/category';
 import {
   getTransactions,
-  MAX_PAGE_SIZE,
   TransactionList,
   type Transaction,
   type TransactionFilter,
 } from '@/entities/transaction';
-import { downloadCsv } from '@/shared/lib/csv';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { controlClass, Field, Select } from '@/shared/ui/field';
 
 const PAGE_SIZE = 20;
-
-async function getAllTransactions(filter: TransactionFilter) {
-  const all: Transaction[] = [];
-  let page: Transaction[];
-  do {
-    page = await getTransactions({ ...filter, limit: MAX_PAGE_SIZE, offset: all.length });
-    all.push(...page);
-  } while (page.length === MAX_PAGE_SIZE);
-  return all;
-}
 
 interface Results {
   filter: TransactionFilter;
@@ -67,27 +55,11 @@ export function TransactionSearch({ categories }: { categories: Category[] }) {
       search: String(form.get('search')).trim(),
       category_id: String(form.get('category_id')),
     };
-    const isExport =
-      (event.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'export';
-
-    void run(async () => {
-      if (!isExport) return loadPage(filter, []);
-      const transactions = await getAllTransactions(filter);
-      downloadCsv('transactions.csv', [
-        ['Date', 'Type', 'Category', 'Amount, EUR', 'Note'],
-        ...transactions.map((item) => [
-          item.occurred_on,
-          item.kind,
-          item.category.name,
-          item.amount,
-          item.note ?? '',
-        ]),
-      ]);
-    });
+    void run(() => loadPage(filter, []));
   }
 
   return (
-    <Card title="Search and export" description="Looks through all months">
+    <Card title="Search" description="Looks through all months">
       <form
         onSubmit={handleSubmit}
         className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]"
@@ -105,20 +77,9 @@ export function TransactionSearch({ categories }: { categories: Category[] }) {
             ))}
           </Select>
         </Field>
-        <div className="flex gap-3 sm:col-span-2 lg:col-span-1">
-          <Button type="submit" disabled={pending} className="h-11 flex-1">
-            Search
-          </Button>
-          <Button
-            type="submit"
-            value="export"
-            variant="secondary"
-            disabled={pending}
-            className="h-11 flex-1 whitespace-nowrap"
-          >
-            Export CSV
-          </Button>
-        </div>
+        <Button type="submit" disabled={pending} className="h-11 sm:col-span-2 lg:col-span-1">
+          Search
+        </Button>
       </form>
       {error && (
         <p role="alert" className="mt-4 text-sm text-rose-700">
