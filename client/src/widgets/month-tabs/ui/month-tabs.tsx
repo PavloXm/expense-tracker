@@ -20,7 +20,7 @@ export function MonthTabs({ pages, selected }: Props) {
 
   return (
     <div className="space-y-3">
-      <nav aria-label="Місяці" className="flex flex-wrap gap-2">
+      <nav aria-label="Months" className="flex flex-wrap gap-2">
         {months.map((month) => (
           <Link
             key={month}

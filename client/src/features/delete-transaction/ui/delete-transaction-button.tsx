@@ -10,14 +10,14 @@ export function DeleteTransactionButton({ id }: { id: string }) {
   const [pending, setPending] = useState(false);
 
   async function handleClick() {
-    if (!window.confirm('Видалити операцію?')) return;
+    if (!window.confirm('Delete this transaction?')) return;
     setPending(true);
     try {
       await deleteTransaction(await getBrowserToken(), id);
       router.refresh();
     } catch (cause) {
       console.error(cause);
-      window.alert('Не вдалося видалити операцію.');
+      window.alert('Could not delete the transaction.');
     } finally {
       setPending(false);
     }
@@ -30,7 +30,7 @@ export function DeleteTransactionButton({ id }: { id: string }) {
       disabled={pending}
       className="text-sm text-slate-500 underline hover:text-rose-700 disabled:opacity-50"
     >
-      Видалити
+      Delete
     </button>
   );
 }

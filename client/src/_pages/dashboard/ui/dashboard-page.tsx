@@ -57,12 +57,12 @@ export async function DashboardPage({ searchParams }: Props) {
         previousMonth={previousMonth}
       />
       <div className="grid items-start gap-6 lg:grid-cols-[18rem_1fr]">
-        <Card title="Нова операція">
+        <Card title="New transaction">
           <AddTransactionForm key={month} categories={categories} month={month} />
         </Card>
         <SpendingCalendar month={month} days={days} />
       </div>
-      <Card title="Операції" description={formatMonth(month)}>
+      <Card title="Transactions" description={formatMonth(month)}>
         <div className="max-h-96 overflow-y-auto pr-2">
           <TransactionList
             transactions={transactions}

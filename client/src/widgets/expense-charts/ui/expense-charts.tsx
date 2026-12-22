@@ -45,14 +45,14 @@ export function ExpenseCharts({ month, months, categories, totals, days, previou
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <Card title="Витрати за категоріями" description={formatMonth(month)}>
+      <Card title="Expenses by category" description={formatMonth(month)}>
         {slices.length > 0 ? (
           <CategoryPie slices={slices} total={sumMoney(slices.map((slice) => slice.value))} />
         ) : (
-          <p className="text-sm text-slate-600">Витрат за цей місяць немає.</p>
+          <p className="text-sm text-slate-600">No expenses this month.</p>
         )}
       </Card>
-      <Card title="Витрати з початку місяця" description="Порівняння з попереднім місяцем">
+      <Card title="Running total for the month" description="Expenses compared with the previous month">
         <CumulativeLine
           data={compareCumulative(
             { month, days },
@@ -63,12 +63,12 @@ export function ExpenseCharts({ month, months, categories, totals, days, previou
         />
       </Card>
       <div className="min-w-0 lg:col-span-2">
-        <Card title="Доходи й витрати" description={`Останні місяці: ${months.length}`}>
+        <Card title="Income and expenses" description={`Last ${months.length} months`}>
           <MonthlyBars data={monthTotals} />
           <details className="mt-2 text-sm">
-            <summary className="cursor-pointer text-slate-600">Показати таблицю</summary>
+            <summary className="cursor-pointer text-slate-600">Show table</summary>
             <DataTable
-              columns={['Місяць', 'Доходи', 'Витрати']}
+              columns={['Month', 'Income', 'Expenses']}
               rows={monthTotals.map((row) => ({
                 label: formatMonth(row.month),
                 values: [formatMoney(row.income), formatMoney(row.expense)],

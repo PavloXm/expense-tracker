@@ -30,7 +30,7 @@ export function AddMonthForm({ options, defaultMonth }: Props) {
       router.refresh();
     } catch (cause) {
       console.error(cause);
-      setError('Не вдалося додати сторінку.');
+      setError('Could not add the page.');
     } finally {
       setPending(false);
     }
@@ -42,7 +42,7 @@ export function AddMonthForm({ options, defaultMonth }: Props) {
         <select
           key={defaultMonth}
           name="month"
-          aria-label="Місяць нової сторінки"
+          aria-label="Month for the new page"
           defaultValue={defaultMonth}
           className={controlClass}
         >
@@ -54,7 +54,7 @@ export function AddMonthForm({ options, defaultMonth }: Props) {
         </select>
       </div>
       <Button type="submit" disabled={pending}>
-        + Додати місяць
+        + Add month
       </Button>
       {error && (
         <p role="alert" className="text-sm text-rose-700">

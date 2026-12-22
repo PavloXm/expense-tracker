@@ -17,7 +17,7 @@ export function RemoveMonthButton({ month }: { month: string }) {
       router.refresh();
     } catch (cause) {
       console.error(cause);
-      window.alert('Не вдалося прибрати сторінку.');
+      window.alert('Could not remove the page.');
     } finally {
       setPending(false);
     }
@@ -30,7 +30,7 @@ export function RemoveMonthButton({ month }: { month: string }) {
       disabled={pending}
       className="text-sm text-slate-600 underline hover:text-rose-700 disabled:opacity-50"
     >
-      Прибрати порожню сторінку
+      Remove empty page
     </button>
   );
 }

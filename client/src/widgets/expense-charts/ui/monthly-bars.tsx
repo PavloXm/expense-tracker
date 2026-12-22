@@ -44,7 +44,7 @@ export function MonthlyBars({ data }: { data: MonthTotals[] }) {
         />
         <Bar
           dataKey="income"
-          name="Доходи"
+          name="Income"
           fill={INCOME_COLOR}
           maxBarSize={24}
           radius={[4, 4, 0, 0]}
@@ -52,7 +52,7 @@ export function MonthlyBars({ data }: { data: MonthTotals[] }) {
         />
         <Bar
           dataKey="expense"
-          name="Витрати"
+          name="Expenses"
           fill={EXPENSE_COLOR}
           maxBarSize={24}
           radius={[4, 4, 0, 0]}

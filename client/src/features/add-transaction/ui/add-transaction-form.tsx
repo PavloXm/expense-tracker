@@ -53,7 +53,7 @@ export function AddTransactionForm({ categories, month }: Props) {
       router.refresh();
     } catch (cause) {
       console.error(cause);
-      setError('Не вдалося зберегти операцію. Спробуйте ще раз.');
+      setError('Could not save the transaction. Please try again.');
     } finally {
       setPending(false);
     }
@@ -61,17 +61,17 @@ export function AddTransactionForm({ categories, month }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <Field label="Тип">
+      <Field label="Type">
         <select
           value={kind}
           onChange={(event) => setKind(event.target.value as TransactionKind)}
           className={controlClass}
         >
-          <option value="expense">Витрата</option>
-          <option value="income">Дохід</option>
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
         </select>
       </Field>
-      <Field label={`Сума, ${CURRENCY_SYMBOL}`}>
+      <Field label={`Amount, ${CURRENCY_SYMBOL}`}>
         <input
           name="amount"
           type="number"
@@ -82,7 +82,7 @@ export function AddTransactionForm({ categories, month }: Props) {
           className={controlClass}
         />
       </Field>
-      <Field label="Категорія">
+      <Field label="Category">
         <select key={kind} name="category_id" required className={controlClass}>
           {categories
             .filter((category) => category.kind === kind)
@@ -93,7 +93,7 @@ export function AddTransactionForm({ categories, month }: Props) {
             ))}
         </select>
       </Field>
-      <Field label="Дата">
+      <Field label="Date">
         <input
           ref={(input) => {
             if (input) input.defaultValue = defaultDate(month);
@@ -104,7 +104,7 @@ export function AddTransactionForm({ categories, month }: Props) {
           className={controlClass}
         />
       </Field>
-      <Field label="Нотатка">
+      <Field label="Note">
         <input name="note" maxLength={200} className={controlClass} />
       </Field>
       {error && (
@@ -113,7 +113,7 @@ export function AddTransactionForm({ categories, month }: Props) {
         </p>
       )}
       <Button type="submit" disabled={pending} className="w-full">
-        Додати
+        Add
       </Button>
     </form>
   );

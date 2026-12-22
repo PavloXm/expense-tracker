@@ -1,6 +1,6 @@
 -- Тестові операції за поточний і п'ять попередніх місяців. Виконувати в SQL Editor.
 -- Повторний запуск замінює попередні тестові дані, власні записи не змінює.
--- Видалити тестові дані: delete from public.transactions where note like '[тест]%';
+-- Видалити тестові дані: delete from public.transactions where note like '[test]%';
 do $$
 declare
   -- Якщо користувачів кілька, впишіть email потрібного: 'me@example.com'
@@ -16,7 +16,7 @@ begin
     raise exception 'Знайдено користувачів: %. Впишіть email у target_email.', users_found;
   end if;
 
-  delete from public.transactions where user_id = target_user and note like '[тест]%';
+  delete from public.transactions where user_id = target_user and note like '[test]%';
   perform setseed(0.42);
 
   -- materialized: випадкове число потрібне окреме для кожного дня й категорії.
@@ -26,15 +26,15 @@ begin
       date_trunc('month', current_date) - interval '5 months', current_date, interval '1 day'
     ) as d
     cross join (values
-      (0.60, 'Продукти', 'Супермаркет', 12, 55),
-      (0.35, 'Транспорт', 'Проїзд і пальне', 4, 40),
-      (0.18, 'Розваги', 'Кафе та кіно', 15, 90),
-      (0.08, 'Здоров''я', 'Аптека', 10, 80),
-      (0.10, 'Інші витрати', 'Покупки', 20, 180)
+      (0.60, 'Groceries', 'Supermarket', 12, 55),
+      (0.35, 'Transport', 'Fares and fuel', 4, 40),
+      (0.18, 'Entertainment', 'Cafes and cinema', 15, 90),
+      (0.08, 'Health', 'Pharmacy', 10, 80),
+      (0.10, 'Other expenses', 'Shopping', 20, 180)
     ) as r (chance, category, note, base, spread)
   )
   insert into public.transactions (user_id, category_id, kind, amount, note, occurred_on)
-  select target_user, c.id, c.kind, round(t.amount::numeric, 2), '[тест] ' || t.note, t.day
+  select target_user, c.id, c.kind, round(t.amount::numeric, 2), '[test] ' || t.note, t.day
   from (
     -- Регулярні операції раз на місяць.
     select m::date + r.day_offset as day, r.category, r.note, r.base + random() * r.spread as amount
@@ -44,10 +44,10 @@ begin
       interval '1 month'
     ) as m
     cross join (values
-      (0, 'Житло', 'Оренда', 620, 0),
-      (9, 'Житло', 'Комунальні', 60, 60),
-      (4, 'Зарплата', 'Зарплата', 2300, 0),
-      (17, 'Інші доходи', 'Підробіток', 100, 350)
+      (0, 'Housing', 'Rent', 620, 0),
+      (9, 'Housing', 'Utilities', 60, 60),
+      (4, 'Salary', 'Salary', 2300, 0),
+      (17, 'Other income', 'Side job', 100, 350)
     ) as r (day_offset, category, note, base, spread)
 
     union all

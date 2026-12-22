@@ -6,12 +6,12 @@ const currency = {
   currencyDisplay: 'narrowSymbol',
 } as const;
 
-const money = new Intl.NumberFormat('uk-UA', currency);
-const roundMoney = new Intl.NumberFormat('uk-UA', {
+const money = new Intl.NumberFormat('en-GB', currency);
+const roundMoney = new Intl.NumberFormat('en-GB', {
   ...currency,
   maximumFractionDigits: 0,
 });
-const date = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'medium', timeZone: 'UTC' });
+const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 
 export const formatMoney = (amount: number) => money.format(amount);
 export const formatRoundMoney = (amount: number) => roundMoney.format(amount);

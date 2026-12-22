@@ -13,5 +13,5 @@ export function SignOutButton() {
     router.refresh();
   }
 
-  return <Button onClick={handleClick}>Вийти</Button>;
+  return <Button onClick={handleClick}>Sign out</Button>;
 }

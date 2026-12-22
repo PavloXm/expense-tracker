@@ -9,7 +9,7 @@ interface Props {
 
 export function TransactionList({ transactions, renderAction }: Props) {
   if (transactions.length === 0) {
-    return <p className="text-sm text-slate-500">Операцій поки немає.</p>;
+    return <p className="text-sm text-slate-500">No transactions yet.</p>;
   }
 
   return (

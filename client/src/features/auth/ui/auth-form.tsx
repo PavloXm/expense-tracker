@@ -38,7 +38,7 @@ export function AuthForm() {
       router.replace('/');
       router.refresh();
     } else {
-      setMessage('Перевірте пошту й підтвердьте реєстрацію.');
+      setMessage('Check your email to confirm your account.');
     }
   }
 
@@ -47,7 +47,7 @@ export function AuthForm() {
       <Field label="Email">
         <input name="email" type="email" autoComplete="email" required className={controlClass} />
       </Field>
-      <Field label="Пароль">
+      <Field label="Password">
         <input
           name="password"
           type="password"
@@ -61,7 +61,7 @@ export function AuthForm() {
         {message}
       </p>
       <Button type="submit" disabled={pending} className="w-full">
-        {isSignIn ? 'Увійти' : 'Зареєструватися'}
+        {isSignIn ? 'Sign in' : 'Sign up'}
       </Button>
       <button
         type="button"
@@ -71,7 +71,7 @@ export function AuthForm() {
           setMessage('');
         }}
       >
-        {isSignIn ? 'Створити акаунт' : 'Уже маю акаунт'}
+        {isSignIn ? 'Create an account' : 'I already have an account'}
       </button>
     </form>
   );

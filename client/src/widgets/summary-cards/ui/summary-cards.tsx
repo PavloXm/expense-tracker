@@ -16,14 +16,14 @@ export function SummaryCards({ balance, income, expense, previousExpense, previo
       ? Math.round((expense / previousExpense - 1) * 100)
       : null;
   const cards = [
-    { label: 'Баланс за весь час', value: balance },
-    { label: 'Доходи за місяць', value: income },
+    { label: 'All-time balance', value: balance },
+    { label: 'Income this month', value: income },
     {
-      label: 'Витрати за місяць',
+      label: 'Expenses this month',
       value: expense,
       note:
         change !== null &&
-        `${change > 0 ? '+' : ''}${change}% проти всього попереднього місяця (${formatMonthShort(previousMonth)})`,
+        `${change > 0 ? '+' : ''}${change}% vs the whole previous month (${formatMonthShort(previousMonth)})`,
     },
   ];
 

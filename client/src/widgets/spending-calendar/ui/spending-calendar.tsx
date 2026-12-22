@@ -3,12 +3,12 @@ import { formatDate, formatMoney, formatRoundMoney } from '@/shared/lib/format';
 import { daysInMonth, firstWeekday } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
 
-const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const LEVELS = [
-  { from: 200, label: 'від 200 €', className: 'bg-red-300' },
-  { from: 100, label: 'від 100 до 200 €', className: 'bg-yellow-200' },
-  { from: 0, label: 'до 100 €', className: 'bg-green-200' },
+  { from: 200, label: '€200 and over', className: 'bg-red-300' },
+  { from: 100, label: '€100 to €200', className: 'bg-yellow-200' },
+  { from: 0, label: 'under €100', className: 'bg-green-200' },
 ];
 
 const levelOf = (total: number) => LEVELS.find((level) => total >= level.from);
@@ -26,7 +26,7 @@ export function SpendingCalendar({ month, days }: Props) {
   );
 
   return (
-    <Card title="Календар витрат" description="Сума витрат за кожен день">
+    <Card title="Spending calendar" description="Total spent each day">
       <div aria-hidden className="grid grid-cols-7 gap-1 text-center text-xs text-slate-600">
         {WEEKDAYS.map((weekday) => (
           <span key={weekday}>{weekday}</span>
@@ -38,7 +38,7 @@ export function SpendingCalendar({ month, days }: Props) {
           return (
             <li
               key={date}
-              title={`${formatDate(date)}: ${total ? formatMoney(total) : 'без витрат'}`}
+              title={`${formatDate(date)}: ${total ? formatMoney(total) : 'no spending'}`}
               style={index === 0 ? { gridColumnStart: firstWeekday(month) + 1 } : undefined}
               className={`flex h-14 min-w-0 flex-col justify-between rounded-md p-1 text-xs sm:p-1.5 ${
                 total ? levelOf(total)?.className : 'bg-slate-100 text-slate-600'
@@ -63,7 +63,7 @@ export function SpendingCalendar({ month, days }: Props) {
         ))}
         <li className="flex items-center gap-2">
           <span className="size-3 rounded-sm bg-slate-100 ring-1 ring-slate-300" />
-          без витрат
+          no spending
         </li>
       </ul>
     </Card>

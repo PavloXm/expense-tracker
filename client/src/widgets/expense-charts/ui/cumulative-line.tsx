@@ -39,7 +39,7 @@ export function CumulativeLine({ data, currentName, previousName }: Props) {
           width={64}
         />
         <Tooltip
-          labelFormatter={(day) => `${day} число`}
+          labelFormatter={(day) => `Day ${day}`}
           formatter={(value) => formatMoney(Number(value))}
         />
         <Legend

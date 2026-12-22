@@ -7,6 +7,6 @@ export function createBrowserSupabase() {
 
 export async function getBrowserToken() {
   const { data } = await createBrowserSupabase().auth.getSession();
-  if (!data.session) throw new Error('Сесія завершилася. Увійдіть ще раз.');
+  if (!data.session) throw new Error('Your session has expired. Please sign in again.');
   return data.session.access_token;
 }

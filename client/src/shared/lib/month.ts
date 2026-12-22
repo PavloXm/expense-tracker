@@ -1,8 +1,8 @@
 /** Місяць усюди передається рядком YYYY-MM. */
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 
-const longFormat = new Intl.DateTimeFormat('uk-UA', { month: 'long', timeZone: 'UTC' });
-const shortFormat = new Intl.DateTimeFormat('uk-UA', { month: 'short', timeZone: 'UTC' });
+const longFormat = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' });
+const shortFormat = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
 
 const toDate = (month: string) => new Date(`${month}-01T00:00:00Z`);
 

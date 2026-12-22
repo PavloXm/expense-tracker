@@ -28,13 +28,13 @@ export function CategoryComparison({ month, categories, totals }: Props) {
 
   return (
     <Card
-      title="Порівняння категорій за місяцями"
-      description="Що темніший відтінок, то новіший місяць"
+      title="Categories by month"
+      description="The darker the shade, the more recent the month"
     >
       <ComparisonBars data={data} months={months} />
       <div className="mt-4">
         <DataTable
-          columns={['Категорія', ...months.map(formatMonth)]}
+          columns={['Category', ...months.map(formatMonth)]}
           rows={categories.map((category) => ({
             label: category.name,
             values: months.map((target) => formatMoney(totalOf(category, target))),
