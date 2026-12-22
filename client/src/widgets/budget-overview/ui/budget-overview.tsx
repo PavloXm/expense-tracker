@@ -4,7 +4,8 @@ import { useState } from 'react';
 import type { Budget } from '@/entities/budget';
 import { CategoryIcon, type Category } from '@/entities/category';
 import { BudgetForm } from '@/features/edit-budgets';
-import { formatMoney, sumMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
+import { sumMoney } from '@/shared/lib/format';
 import { formatMonth } from '@/shared/lib/month';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
@@ -26,6 +27,7 @@ interface Props {
 }
 
 export function BudgetOverview({ month, categories, budgets, spent }: Props) {
+  const { formatMoney } = useMoney();
   const [isEditing, setIsEditing] = useState(false);
   const rows = categories.flatMap((category) => {
     const limit = budgets.find((budget) => budget.category_id === category.id)?.amount;

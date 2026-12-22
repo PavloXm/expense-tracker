@@ -1,7 +1,7 @@
 'use client';
 
 import { Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
-import { formatMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
 
 export interface CategorySlice {
   name: string;
@@ -10,6 +10,7 @@ export interface CategorySlice {
 }
 
 export function CategoryPie({ slices, total }: { slices: CategorySlice[]; total: number }) {
+  const { formatMoney } = useMoney();
   return (
     <div className="grid items-center gap-4 sm:grid-cols-[2fr_3fr]">
       <ResponsiveContainer width="100%" height={220}>

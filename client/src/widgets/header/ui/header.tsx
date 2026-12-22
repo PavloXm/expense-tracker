@@ -1,4 +1,5 @@
 import { Wallet } from 'lucide-react';
+import { CurrencySwitch } from '@/features/switch-currency';
 
 export function Header({ isDemo }: { isDemo: boolean }) {
   return (
@@ -15,6 +16,7 @@ export function Header({ isDemo }: { isDemo: boolean }) {
           Demo data
         </span>
       )}
+      <CurrencySwitch />
     </header>
   );
 }

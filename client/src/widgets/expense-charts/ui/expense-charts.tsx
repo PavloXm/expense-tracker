@@ -1,6 +1,9 @@
+'use client';
+
 import type { Category } from '@/entities/category';
 import type { DailyTotal, MonthlyCategoryTotal } from '@/entities/statistics';
-import { formatMoney, sumMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
+import { sumMoney } from '@/shared/lib/format';
 import { addMonths, formatMonth } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
 import { DataTable } from '@/shared/ui/data-table';
@@ -20,6 +23,7 @@ interface Props {
 }
 
 export function ExpenseCharts({ month, months, categories, totals, days, previousDays }: Props) {
+  const { formatMoney } = useMoney();
   const sumOf = (target: string, kind: 'income' | 'expense') =>
     sumMoney(
       totals.filter((row) => row.month === target && row.kind === kind).map((row) => row.total),

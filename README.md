@@ -37,9 +37,9 @@ client/
     _app/         глобальні стилі
     _pages/       dashboard
     widgets/      header, summary-cards, spending-calendar, budget-overview, expense-charts, category-comparison, transaction-search
-    features/     transaction-form, delete-transaction, edit-budgets
+    features/     transaction-form, delete-transaction, edit-budgets, switch-currency
     entities/     transaction, category, budget, statistics
-    shared/       api, config, lib, ui
+    shared/       api, config, currency, lib, ui
 ```
 
 Шар імпортує лише з шарів, розташованих нижче. Шари `app` і `pages` мають префікс `_`, щоб не конфліктувати з папками Next.js.
@@ -59,6 +59,7 @@ client/
 | GET | `/api/budgets` | Місячні ліміти за категоріями |
 | PUT | `/api/budgets/:categoryId` | Встановити ліміт |
 | DELETE | `/api/budgets/:categoryId` | Прибрати ліміт |
+| GET | `/api/rates` | Курс євро до гривні й долара за НБУ |
 | GET | `/api/stats/monthly?to=2026-12&months=6` | Суми за категоріями й місяцями |
 | GET | `/api/stats/daily?month=2026-12` | Витрати за днями |
 

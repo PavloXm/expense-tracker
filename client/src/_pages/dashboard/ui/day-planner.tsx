@@ -7,7 +7,8 @@ import type { DailyTotal } from '@/entities/statistics';
 import { TransactionList, type Transaction } from '@/entities/transaction';
 import { DeleteTransactionButton, UndoDelete } from '@/features/delete-transaction';
 import { TransactionForm } from '@/features/transaction-form';
-import { formatDate, formatMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
+import { formatDate } from '@/shared/lib/format';
 import { isDate } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
 import { SpendingCalendar } from '@/widgets/spending-calendar';
@@ -24,6 +25,7 @@ interface Props {
 }
 
 export function DayPlanner({ month, today, defaultDate, days, categories, transactions }: Props) {
+  const { formatMoney } = useMoney();
   const router = useRouter();
   const requestedDate = useSearchParams().get('day');
   const date =

@@ -1,5 +1,8 @@
+'use client';
+
 import type { ReactNode } from 'react';
-import { formatDate, formatMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
+import { formatDate } from '@/shared/lib/format';
 import type { Transaction } from '../model/types';
 
 interface Props {
@@ -17,6 +20,7 @@ export function TransactionList({
   renderIcon,
   renderAction,
 }: Props) {
+  const { formatMoney } = useMoney();
   if (transactions.length === 0) {
     return <p className="text-sm text-slate-600">{emptyText}</p>;
   }

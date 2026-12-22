@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createTransaction, type Transaction } from '@/entities/transaction';
-import { formatMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
 
 const VISIBLE_MS = 10_000;
 
@@ -14,6 +14,7 @@ interface Props {
 }
 
 export function UndoDelete({ transaction, onClose }: Props) {
+  const { formatMoney } = useMoney();
   const router = useRouter();
   const [status, setStatus] = useState<'idle' | 'pending' | 'failed'>('idle');
 

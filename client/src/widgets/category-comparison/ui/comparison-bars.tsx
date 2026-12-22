@@ -11,13 +11,14 @@ import {
   YAxis,
 } from 'recharts';
 import { AXIS_TICK, GRID_COLOR, MONTH_SHADES } from '@/shared/config/chart';
-import { formatMoney, formatRoundMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
 import { formatMonth } from '@/shared/lib/month';
 
 /** Назва категорії та суми, ключами яких є місяці YYYY-MM. */
 export type ComparisonRow = { category: string } & Record<string, string | number>;
 
 export function ComparisonBars({ data, months }: { data: ComparisonRow[]; months: string[] }) {
+  const { formatConverted, formatConvertedRound } = useMoney();
   return (
     <div className="overflow-x-auto">
       <div className="min-w-160">
@@ -26,7 +27,7 @@ export function ComparisonBars({ data, months }: { data: ComparisonRow[]; months
             <CartesianGrid vertical={false} stroke={GRID_COLOR} />
             <XAxis dataKey="category" tick={AXIS_TICK} tickLine={false} interval={0} />
             <YAxis
-              tickFormatter={formatRoundMoney}
+              tickFormatter={formatConvertedRound}
               tick={AXIS_TICK}
               tickLine={false}
               axisLine={false}
@@ -35,7 +36,7 @@ export function ComparisonBars({ data, months }: { data: ComparisonRow[]; months
             <Tooltip
               cursor={{ fill: '#f1f5f9' }}
               itemSorter={() => 0}
-              formatter={(value) => formatMoney(Number(value))}
+              formatter={(value) => formatConverted(Number(value))}
             />
             <Legend
               itemSorter={null}

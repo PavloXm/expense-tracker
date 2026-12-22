@@ -74,7 +74,7 @@ export function TransactionSearch({ categories }: { categories: Category[] }) {
       if (!isExport) return loadPage(filter, []);
       const transactions = await getAllTransactions(filter);
       downloadCsv('transactions.csv', [
-        ['Date', 'Type', 'Category', 'Amount', 'Note'],
+        ['Date', 'Type', 'Category', 'Amount, EUR', 'Note'],
         ...transactions.map((item) => [
           item.occurred_on,
           item.kind,

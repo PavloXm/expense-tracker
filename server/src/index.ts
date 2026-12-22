@@ -4,6 +4,7 @@ import { env } from './config/env.js';
 import { errorHandler, notFound } from './middleware/error.js';
 import { budgetsRouter } from './modules/budgets/budgets.routes.js';
 import { categoriesRouter } from './modules/categories/categories.routes.js';
+import { ratesRouter } from './modules/rates/rates.routes.js';
 import { statsRouter } from './modules/stats/stats.routes.js';
 import { transactionsRouter } from './modules/transactions/transactions.routes.js';
 
@@ -19,6 +20,7 @@ app.get('/health', (_req, res) => {
 
 app.use('/api/budgets', budgetsRouter);
 app.use('/api/categories', categoriesRouter);
+app.use('/api/rates', ratesRouter);
 app.use('/api/stats', statsRouter);
 app.use('/api/transactions', transactionsRouter);
 

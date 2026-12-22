@@ -4,7 +4,8 @@ import { useState } from 'react';
 import type { Category } from '@/entities/category';
 import { getMonthlyTotals, type MonthlyCategoryTotal } from '@/entities/statistics';
 import { CATEGORY_COLORS, FALLBACK_COLOR } from '@/shared/config/chart';
-import { formatMoney, sumMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
+import { sumMoney } from '@/shared/lib/format';
 import { formatMonth } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
 import { CategoryPie } from './category-pie';
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function CategoryExpenses({ month, months, categories, totals }: Props) {
+  const { formatMoney } = useMoney();
   const [selected, setSelected] = useState(month);
   const [loaded, setLoaded] = useState<Record<string, MonthlyCategoryTotal[]>>({});
   const [error, setError] = useState('');

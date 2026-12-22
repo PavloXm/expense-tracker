@@ -1,5 +1,8 @@
+'use client';
+
 import type { ReactNode } from 'react';
-import { formatDayMonth, formatMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
+import { formatDayMonth } from '@/shared/lib/format';
 import type { RecentExpenses } from '../model/recent-expenses';
 
 interface Props {
@@ -28,6 +31,7 @@ function Change({ total, previousTotal }: RecentExpenses) {
 }
 
 export function SummaryCards({ balance, income, expense, recent, today }: Props) {
+  const { formatMoney } = useMoney();
   const cards: { label: string; value: number; note?: ReactNode }[] = [
     { label: 'All-time balance', value: balance },
     { label: 'Income this month', value: income },

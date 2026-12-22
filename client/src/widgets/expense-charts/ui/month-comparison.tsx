@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { getDailyExpenses, type DailyTotal } from '@/entities/statistics';
+import { useMoney } from '@/shared/currency/context';
 import { formatMonth } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
 import { compareCumulative } from '../model/cumulative';
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export function MonthComparison({ month, previousMonth, days, previousDays }: Props) {
+  const { convert } = useMoney();
   const [first, setFirst] = useState(month);
   const [second, setSecond] = useState(previousMonth);
   const [loaded, setLoaded] = useState<Record<string, DailyTotal[]>>({});
@@ -64,7 +66,11 @@ export function MonthComparison({ month, previousMonth, days, previousDays }: Pr
         data={compareCumulative(
           { month: first, days: daysByMonth[first] ?? [] },
           { month: second, days: daysByMonth[second] ?? [] },
-        )}
+        ).map(({ day, current, previous }) => ({
+          day,
+          current: current === undefined ? undefined : convert(current),
+          previous: previous === undefined ? undefined : convert(previous),
+        }))}
         currentName={formatMonth(first)}
         previousName={formatMonth(second)}
       />

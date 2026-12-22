@@ -11,7 +11,7 @@ import {
   YAxis,
 } from 'recharts';
 import { ACCENT_COLOR, AXIS_TICK, GRID_COLOR, PREVIOUS_COLOR } from '@/shared/config/chart';
-import { formatMoney, formatRoundMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
 
 export interface CumulativePoint {
   day: number;
@@ -26,13 +26,14 @@ interface Props {
 }
 
 export function CumulativeLine({ data, currentName, previousName }: Props) {
+  const { formatConverted, formatConvertedRound } = useMoney();
   return (
     <ResponsiveContainer width="100%" height={260}>
       <LineChart data={data} margin={{ right: 12 }}>
         <CartesianGrid vertical={false} stroke={GRID_COLOR} />
         <XAxis dataKey="day" tick={AXIS_TICK} tickLine={false} minTickGap={16} />
         <YAxis
-          tickFormatter={formatRoundMoney}
+          tickFormatter={formatConvertedRound}
           tick={AXIS_TICK}
           tickLine={false}
           axisLine={false}
@@ -43,7 +44,7 @@ export function CumulativeLine({ data, currentName, previousName }: Props) {
           contentStyle={{ padding: '6px 10px', fontSize: 12, borderRadius: 8 }}
           itemStyle={{ padding: 0 }}
           labelFormatter={(day) => `Day ${day}`}
-          formatter={(value) => formatMoney(Number(value))}
+          formatter={(value) => formatConverted(Number(value))}
         />
         <Legend
           itemSorter={null}

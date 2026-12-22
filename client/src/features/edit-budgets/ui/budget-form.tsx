@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { removeBudget, setBudget, type Budget } from '@/entities/budget';
 import type { Category } from '@/entities/category';
-import { CURRENCY_SYMBOL } from '@/shared/lib/format';
+import { BASE_SYMBOL } from '@/shared/currency/config';
 import { Button } from '@/shared/ui/button';
 import { controlClass, Field } from '@/shared/ui/field';
 
@@ -45,7 +45,7 @@ export function BudgetForm({ categories, budgets, onClose }: Props) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <p className="text-sm text-slate-600">
-        Monthly limit, {CURRENCY_SYMBOL}. Leave a field empty for no limit.
+        Monthly limit, {BASE_SYMBOL}. Leave a field empty for no limit.
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((category) => (

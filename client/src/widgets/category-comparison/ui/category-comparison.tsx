@@ -1,10 +1,11 @@
+'use client';
+
 import type { Category } from '@/entities/category';
 import type { MonthlyCategoryTotal } from '@/entities/statistics';
 import { MONTH_SHADES } from '@/shared/config/chart';
-import { formatMoney } from '@/shared/lib/format';
-import { formatMonth, monthsUpTo } from '@/shared/lib/month';
+import { useMoney } from '@/shared/currency/context';
+import { monthsUpTo } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
-import { DataTable } from '@/shared/ui/data-table';
 import { ComparisonBars, type ComparisonRow } from './comparison-bars';
 
 interface Props {
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function CategoryComparison({ month, categories, totals }: Props) {
+  const { convert } = useMoney();
   const months = monthsUpTo(month, MONTH_SHADES.length);
   const totalOf = (category: Category, target: string) =>
     totals.find((row) => row.month === target && row.category_id === category.id)?.total ?? 0;
@@ -22,7 +24,7 @@ export function CategoryComparison({ month, categories, totals }: Props) {
   const data = categories.map(
     (category): ComparisonRow => ({
       category: category.name,
-      ...Object.fromEntries(months.map((target) => [target, totalOf(category, target)])),
+      ...Object.fromEntries(months.map((target) => [target, convert(totalOf(category, target))])),
     }),
   );
 
@@ -32,15 +34,6 @@ export function CategoryComparison({ month, categories, totals }: Props) {
       description="The darker the shade, the more recent the month"
     >
       <ComparisonBars data={data} months={months} />
-      <div className="mt-4">
-        <DataTable
-          columns={['Category', ...months.map(formatMonth)]}
-          rows={categories.map((category) => ({
-            label: category.name,
-            values: months.map((target) => formatMoney(totalOf(category, target))),
-          }))}
-        />
-      </div>
     </Card>
   );
 }

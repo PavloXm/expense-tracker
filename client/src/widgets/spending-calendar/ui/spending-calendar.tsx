@@ -1,15 +1,17 @@
 import Link from 'next/link';
 import type { DailyTotal } from '@/entities/statistics';
-import { formatDate, formatMoney, formatRoundMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
+import { formatDate } from '@/shared/lib/format';
 import { addMonths, daysInMonth, firstWeekday, formatMonth } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+/** Межі в євро. */
 const LEVELS = [
-  { from: 200, label: '€200 and over', className: 'bg-teal-700 text-white' },
-  { from: 100, label: '€100 to €200', className: 'bg-teal-300' },
-  { from: 0, label: 'under €100', className: 'bg-teal-100' },
+  { from: 200, className: 'bg-teal-700 text-white' },
+  { from: 100, className: 'bg-teal-300' },
+  { from: 0, className: 'bg-teal-100' },
 ];
 
 const levelOf = (total: number) => LEVELS.find((level) => total >= level.from);
@@ -26,6 +28,12 @@ interface Props {
 }
 
 export function SpendingCalendar({ month, today, days, selectedDate, onSelect }: Props) {
+  const { formatMoney, formatRoundMoney, formatShortMoney } = useMoney();
+  const levelLabels: Record<number, string> = {
+    0: `under ${formatRoundMoney(100)}`,
+    100: `${formatRoundMoney(100)} to ${formatRoundMoney(200)}`,
+    200: `${formatRoundMoney(200)} and over`,
+  };
   const totals = new Map(days.map(({ day, total }) => [day, total]));
   const dates = Array.from(
     { length: daysInMonth(month) },
@@ -96,7 +104,7 @@ export function SpendingCalendar({ month, today, days, selectedDate, onSelect }:
                 <span className={`self-start ${date === today ? 'font-bold underline underline-offset-2' : ''}`}>{index + 1}</span>
                 {total !== undefined && (
                   <span className="self-end font-medium whitespace-nowrap">
-                    {formatRoundMoney(total)}
+                    {formatShortMoney(total)}
                   </span>
                 )}
               </button>
@@ -106,9 +114,9 @@ export function SpendingCalendar({ month, today, days, selectedDate, onSelect }:
       </ol>
       <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
         {[...LEVELS].reverse().map((level) => (
-          <li key={level.label} className="flex items-center gap-2">
+          <li key={level.from} className="flex items-center gap-2">
             <span className={`size-3 rounded-sm ${level.className}`} />
-            {level.label}
+            {levelLabels[level.from]}
           </li>
         ))}
         <li className="flex items-center gap-2">

@@ -9,7 +9,8 @@ import {
   type Transaction,
   type TransactionKind,
 } from '@/entities/transaction';
-import { CURRENCY_SYMBOL } from '@/shared/lib/format';
+import { BASE_CURRENCY, BASE_SYMBOL } from '@/shared/currency/config';
+import { useMoney } from '@/shared/currency/context';
 import { Button } from '@/shared/ui/button';
 import { controlClass, Field, Select } from '@/shared/ui/field';
 
@@ -26,8 +27,10 @@ interface Props {
 }
 
 export function TransactionForm({ categories, date, transaction, onSaved, onCancel }: Props) {
+  const { currency, formatMoney } = useMoney();
   const router = useRouter();
   const [kind, setKind] = useState<TransactionKind>(transaction?.kind ?? 'expense');
+  const [amount, setAmount] = useState(transaction?.amount ?? 0);
   const [isNewCategory, setIsNewCategory] = useState(false);
   // Щойно створені категорії. Потрібні, якщо сама операція потім не збережеться.
   const [created, setCreated] = useState<Category[]>([]);
@@ -73,6 +76,7 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
         formElement.reset();
         setKind('expense');
         setIsNewCategory(false);
+        setAmount(0);
       }
       onSaved?.(input.occurred_on);
       router.refresh();
@@ -98,7 +102,7 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
           <option value="income">Income</option>
         </Select>
       </Field>
-      <Field label={`Amount, ${CURRENCY_SYMBOL}`}>
+      <Field label={`Amount, ${BASE_SYMBOL}`}>
         <input
           name="amount"
           type="number"
@@ -108,8 +112,12 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
           step="0.01"
           required
           defaultValue={transaction?.amount}
+          onChange={(event) => setAmount(Number(event.target.value))}
           className={controlClass}
         />
+        {currency !== BASE_CURRENCY && amount > 0 && (
+          <span className="text-slate-600">≈ {formatMoney(amount)}</span>
+        )}
       </Field>
       <div className="col-span-2 sm:col-span-1">
         <Field label="Category">

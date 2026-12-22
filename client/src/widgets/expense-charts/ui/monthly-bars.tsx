@@ -11,7 +11,7 @@ import {
   YAxis,
 } from 'recharts';
 import { AXIS_TICK, EXPENSE_COLOR, GRID_COLOR, INCOME_COLOR } from '@/shared/config/chart';
-import { formatMoney, formatRoundMoney } from '@/shared/lib/format';
+import { useMoney } from '@/shared/currency/context';
 import { formatMonth, formatMonthShort } from '@/shared/lib/month';
 
 export interface MonthTotals {
@@ -21,13 +21,19 @@ export interface MonthTotals {
 }
 
 export function MonthlyBars({ data }: { data: MonthTotals[] }) {
+  const { formatConverted, formatConvertedRound, convert } = useMoney();
+  const converted = data.map((row) => ({
+    ...row,
+    income: convert(row.income),
+    expense: convert(row.expense),
+  }));
   return (
     <ResponsiveContainer width="100%" height={260}>
-      <BarChart data={data} barGap={2}>
+      <BarChart data={converted} barGap={2}>
         <CartesianGrid vertical={false} stroke={GRID_COLOR} />
         <XAxis dataKey="month" tickFormatter={formatMonthShort} tick={AXIS_TICK} tickLine={false} />
         <YAxis
-          tickFormatter={formatRoundMoney}
+          tickFormatter={formatConvertedRound}
           tick={AXIS_TICK}
           tickLine={false}
           axisLine={false}
@@ -36,7 +42,7 @@ export function MonthlyBars({ data }: { data: MonthTotals[] }) {
         <Tooltip
           cursor={{ fill: '#f1f5f9' }}
           labelFormatter={(month) => formatMonth(String(month))}
-          formatter={(value) => formatMoney(Number(value))}
+          formatter={(value) => formatConverted(Number(value))}
         />
         <Legend
           itemSorter={null}
