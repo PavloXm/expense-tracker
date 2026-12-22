@@ -3,7 +3,7 @@ import { getMonthlyTotals } from '@/entities/statistics';
 import { getTransactionExtremes, getTransactionSummary } from '@/entities/transaction';
 import { currentMonth } from '@/shared/lib/month';
 import { CategoryExpenses, Extremes } from '@/widgets/expense-charts';
-import { BalanceSummary } from '@/widgets/summary-cards';
+import { AllTimeSummary } from '@/widgets/summary-cards';
 
 export async function AnalyticsPage() {
   const month = currentMonth();
@@ -17,7 +17,7 @@ export async function AnalyticsPage() {
 
   return (
     <>
-      <BalanceSummary balance={summary.balance} />
+      <AllTimeSummary {...summary} />
       <div className="grid items-start gap-12 lg:grid-cols-2">
         <CategoryExpenses
           month={month}
