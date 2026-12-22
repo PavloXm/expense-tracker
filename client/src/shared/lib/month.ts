@@ -28,6 +28,12 @@ export function addMonths(month: string, count: number) {
   return date.toISOString().slice(0, 7);
 }
 
+export function addDays(date: string, count: number) {
+  const result = new Date(date);
+  result.setUTCDate(result.getUTCDate() + count);
+  return result.toISOString().slice(0, 10);
+}
+
 /** Кілька місяців поспіль, останній з яких `month`. */
 export const monthsUpTo = (month: string, count: number) =>
   Array.from({ length: count }, (_, index) => addMonths(month, index + 1 - count));

@@ -1,29 +1,30 @@
-import { formatMoney } from '@/shared/lib/format';
-import { formatMonthShort } from '@/shared/lib/month';
+import { formatDate, formatMoney } from '@/shared/lib/format';
+import type { RecentExpenses } from '../model/recent-expenses';
 
 interface Props {
   /** Баланс за весь час. */
   balance: number;
   income: number;
   expense: number;
-  previousExpense: number;
-  previousMonth: string;
+  /** Немає для майбутніх місяців. */
+  recent: RecentExpenses | null;
 }
 
-export function SummaryCards({ balance, income, expense, previousExpense, previousMonth }: Props) {
-  const change =
-    expense > 0 && previousExpense > 0
-      ? Math.round((expense / previousExpense - 1) * 100)
-      : null;
+function recentNote({ endDate, total, previousTotal }: RecentExpenses) {
+  const period = `30 days to ${formatDate(endDate)}: ${formatMoney(total)}`;
+  if (total === 0 || previousTotal === 0) return period;
+  const change = Math.round((total / previousTotal - 1) * 100);
+  return `${period}, ${change > 0 ? '+' : ''}${change}% vs the 30 days before`;
+}
+
+export function SummaryCards({ balance, income, expense, recent }: Props) {
   const cards = [
     { label: 'All-time balance', value: balance },
     { label: 'Income this month', value: income },
     {
       label: 'Expenses this month',
       value: expense,
-      note:
-        change !== null &&
-        `${change > 0 ? '+' : ''}${change}% vs the whole previous month (${formatMonthShort(previousMonth)})`,
+      note: recent && recentNote(recent),
     },
   ];
 

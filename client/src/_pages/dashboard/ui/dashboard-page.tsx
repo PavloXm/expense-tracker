@@ -3,12 +3,12 @@ import { getCategories } from '@/entities/category';
 import { getDailyExpenses, getMonthlyTotals } from '@/entities/statistics';
 import { getTransactions, getTransactionSummary, MAX_PAGE_SIZE } from '@/entities/transaction';
 import { sumMoney } from '@/shared/lib/format';
-import { addMonths, currentDate, isDate, isMonth, monthsUpTo } from '@/shared/lib/month';
+import { addDays, addMonths, currentDate, isDate, isMonth, monthsUpTo } from '@/shared/lib/month';
 import { BudgetOverview } from '@/widgets/budget-overview';
 import { CategoryComparison } from '@/widgets/category-comparison';
 import { ExpenseCharts } from '@/widgets/expense-charts';
 import { Header } from '@/widgets/header';
-import { SummaryCards } from '@/widgets/summary-cards';
+import { getRecentExpenses, SummaryCards } from '@/widgets/summary-cards';
 import { TransactionSearch } from '@/widgets/transaction-search';
 import { DayPlanner } from './day-planner';
 
@@ -25,7 +25,7 @@ export async function DashboardPage({ searchParams }: Props) {
   const month = isMonth(requestedMonth) ? requestedMonth : defaultMonth;
   const previousMonth = addMonths(month, -1);
 
-  const [summary, categories, budgets, transactions, totals, days, previousDays] =
+  const [summary, categories, budgets, transactions, totals, days, previousDays, olderDays] =
     await Promise.all([
       getTransactionSummary(),
       getCategories(),
@@ -34,7 +34,18 @@ export async function DashboardPage({ searchParams }: Props) {
       getMonthlyTotals(month, CHART_MONTHS),
       getDailyExpenses(month),
       getDailyExpenses(previousMonth),
+      getDailyExpenses(addMonths(month, -2)),
     ]);
+
+  const monthEnd = addDays(`${addMonths(month, 1)}-01`, -1);
+  // 60 днів завжди вміщуються в три місяці.
+  const recent =
+    month > today.slice(0, 7)
+      ? null
+      : getRecentExpenses(
+          [...olderDays, ...previousDays, ...days],
+          monthEnd < today ? monthEnd : today,
+        );
 
   const monthTotals = totals.filter((row) => row.month === month);
   const income = sumMoney(
@@ -53,8 +64,7 @@ export async function DashboardPage({ searchParams }: Props) {
         balance={summary.balance}
         income={income}
         expense={sumMoney(days.map((day) => day.total))}
-        previousExpense={sumMoney(previousDays.map((day) => day.total))}
-        previousMonth={previousMonth}
+        recent={recent}
       />
       <DayPlanner
         month={month}
