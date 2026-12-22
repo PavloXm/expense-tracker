@@ -5,5 +5,5 @@ import { Headline } from './headline';
 
 export function BalanceSummary({ balance }: { balance: number }) {
   const { formatMoney } = useMoney();
-  return <Headline label="All-time balance" value={formatMoney(balance)} />;
+  return <Headline items={[{ label: 'All-time balance', value: formatMoney(balance) }]} />;
 }

@@ -1,23 +1,19 @@
-import type { ReactNode } from 'react';
-
 interface Props {
-  label: string;
-  value: string;
-  /** Додаткові пари <dt> і <dd> праворуч, загорнуті в <div>. */
-  children?: ReactNode;
+  items: { label: string; value: string }[];
 }
 
-/** Зелена смуга з головним числом сторінки. */
-export function Headline({ label, value, children }: Props) {
+/** Головні числа сторінки. Стоять над двома колонками розділів і вирівняні з ними. */
+export function Headline({ items }: Props) {
   return (
-    <dl className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 bg-accent px-5 py-6 text-white sm:px-8 sm:py-8">
-      <div>
-        <dt className="sm:text-lg">{label}</dt>
-        <dd className="mt-1 font-display text-6xl leading-none font-extrabold tracking-tight sm:text-8xl">
-          {value}
-        </dd>
-      </div>
-      {children}
+    <dl className="grid gap-x-12 gap-y-5 sm:grid-cols-2">
+      {items.map(({ label, value }) => (
+        <div key={label}>
+          <dt className="text-muted">{label}</dt>
+          <dd className="font-display text-5xl leading-tight font-extrabold text-accent sm:text-6xl">
+            {value}
+          </dd>
+        </div>
+      ))}
     </dl>
   );
 }
