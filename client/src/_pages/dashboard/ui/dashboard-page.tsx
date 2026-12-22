@@ -1,18 +1,13 @@
 import { getCategories } from '@/entities/category';
-import { getMonths } from '@/entities/month';
 import { getDailyExpenses, getMonthlyTotals } from '@/entities/statistics';
-import { getTransactions, getTransactionSummary, TransactionList } from '@/entities/transaction';
-import { AddTransactionForm } from '@/features/add-transaction';
-import { DeleteTransactionButton } from '@/features/delete-transaction';
+import { getTransactions, getTransactionSummary } from '@/entities/transaction';
 import { sumMoney } from '@/shared/lib/format';
-import { addMonths, currentMonth, formatMonth, isMonth, monthsUpTo } from '@/shared/lib/month';
-import { Card } from '@/shared/ui/card';
+import { addMonths, currentDate, isMonth, monthsUpTo } from '@/shared/lib/month';
 import { CategoryComparison } from '@/widgets/category-comparison';
 import { ExpenseCharts } from '@/widgets/expense-charts';
 import { Header } from '@/widgets/header';
-import { MonthTabs } from '@/widgets/month-tabs';
-import { SpendingCalendar } from '@/widgets/spending-calendar';
 import { SummaryCards } from '@/widgets/summary-cards';
+import { DayPlanner } from './day-planner';
 
 const CHART_MONTHS = 6;
 
@@ -22,12 +17,12 @@ interface Props {
 
 export async function DashboardPage({ searchParams }: Props) {
   const { month: requestedMonth } = await searchParams;
-  const month = isMonth(requestedMonth) ? requestedMonth : currentMonth();
+  const today = currentDate();
+  const month = isMonth(requestedMonth) ? requestedMonth : today.slice(0, 7);
   const previousMonth = addMonths(month, -1);
 
-  const [summary, pages, categories, transactions, totals, days, previousDays] = await Promise.all([
+  const [summary, categories, transactions, totals, days, previousDays] = await Promise.all([
     getTransactionSummary(),
-    getMonths(),
     getCategories(),
     getTransactions(month),
     getMonthlyTotals(month, CHART_MONTHS),
@@ -43,7 +38,14 @@ export async function DashboardPage({ searchParams }: Props) {
   return (
     <main className="mx-auto max-w-6xl space-y-6 p-4 sm:p-8">
       <Header />
-      <MonthTabs pages={pages} selected={month} />
+      <DayPlanner
+        key={month}
+        month={month}
+        initialDate={month === today.slice(0, 7) ? today : `${month}-01`}
+        days={days}
+        categories={categories}
+        transactions={transactions}
+      />
       <SummaryCards
         balance={summary.balance}
         income={income}
@@ -51,20 +53,6 @@ export async function DashboardPage({ searchParams }: Props) {
         previousExpense={sumMoney(previousDays.map((day) => day.total))}
         previousMonth={previousMonth}
       />
-      <div className="grid items-start gap-6 lg:grid-cols-[18rem_1fr]">
-        <Card title="New transaction">
-          <AddTransactionForm key={month} categories={categories} month={month} />
-        </Card>
-        <SpendingCalendar month={month} days={days} />
-      </div>
-      <Card title="Transactions" description={formatMonth(month)}>
-        <div className="max-h-96 overflow-y-auto pr-2">
-          <TransactionList
-            transactions={transactions}
-            renderAction={({ id }) => <DeleteTransactionButton id={id} />}
-          />
-        </div>
-      </Card>
       <ExpenseCharts
         month={month}
         months={monthsUpTo(month, CHART_MONTHS)}

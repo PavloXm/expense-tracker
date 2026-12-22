@@ -36,9 +36,9 @@ client/
   src/
     _app/         глобальні стилі
     _pages/       dashboard
-    widgets/      header, month-tabs, summary-cards, spending-calendar, expense-charts, category-comparison
-    features/     add-transaction, delete-transaction, add-month, remove-month
-    entities/     transaction, category, month, statistics
+    widgets/      header, summary-cards, spending-calendar, expense-charts, category-comparison
+    features/     add-transaction, delete-transaction
+    entities/     transaction, category, statistics
     shared/       api, config, lib, ui
 ```
 
@@ -54,9 +54,6 @@ client/
 | GET | `/api/transactions/summary` | Баланс, доходи, витрати |
 | POST | `/api/transactions` | Створити операцію |
 | DELETE | `/api/transactions/:id` | Видалити операцію |
-| GET | `/api/months` | Сторінки місяців |
-| POST | `/api/months` | Додати сторінку місяця |
-| DELETE | `/api/months/:month` | Прибрати сторінку, операції залишаються |
 | GET | `/api/stats/monthly?to=2026-12&months=6` | Суми за категоріями й місяцями |
 | GET | `/api/stats/daily?month=2026-12` | Витрати за днями |
 

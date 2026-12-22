@@ -1,6 +1,7 @@
+import Link from 'next/link';
 import type { DailyTotal } from '@/entities/statistics';
 import { formatDate, formatMoney, formatRoundMoney } from '@/shared/lib/format';
-import { daysInMonth, firstWeekday } from '@/shared/lib/month';
+import { addMonths, currentMonth, daysInMonth, firstWeekday, formatMonth } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -13,12 +14,17 @@ const LEVELS = [
 
 const levelOf = (total: number) => LEVELS.find((level) => total >= level.from);
 
+const navClass =
+  'flex h-9 min-w-9 items-center justify-center rounded-lg border border-slate-300 px-3 text-sm hover:bg-slate-100';
+
 interface Props {
   month: string;
   days: DailyTotal[];
+  selectedDate: string;
+  onSelect: (date: string) => void;
 }
 
-export function SpendingCalendar({ month, days }: Props) {
+export function SpendingCalendar({ month, days, selectedDate, onSelect }: Props) {
   const totals = new Map(days.map(({ day, total }) => [day, total]));
   const dates = Array.from(
     { length: daysInMonth(month) },
@@ -26,7 +32,35 @@ export function SpendingCalendar({ month, days }: Props) {
   );
 
   return (
-    <Card title="Spending calendar" description="Total spent each day">
+    <Card
+      title={formatMonth(month)}
+      description="Choose a day to add or see its transactions"
+      action={
+        <nav aria-label="Month" className="flex gap-2">
+          <Link
+            href={`/?month=${addMonths(month, -1)}`}
+            scroll={false}
+            aria-label="Previous month"
+            className={navClass}
+          >
+            ‹
+          </Link>
+          {month !== currentMonth() && (
+            <Link href="/" scroll={false} className={navClass}>
+              Today
+            </Link>
+          )}
+          <Link
+            href={`/?month=${addMonths(month, 1)}`}
+            scroll={false}
+            aria-label="Next month"
+            className={navClass}
+          >
+            ›
+          </Link>
+        </nav>
+      }
+    >
       <div aria-hidden className="grid grid-cols-7 gap-1 text-center text-xs text-slate-600">
         {WEEKDAYS.map((weekday) => (
           <span key={weekday}>{weekday}</span>
@@ -38,18 +72,25 @@ export function SpendingCalendar({ month, days }: Props) {
           return (
             <li
               key={date}
-              title={`${formatDate(date)}: ${total ? formatMoney(total) : 'no spending'}`}
+              className="min-w-0"
               style={index === 0 ? { gridColumnStart: firstWeekday(month) + 1 } : undefined}
-              className={`flex h-14 min-w-0 flex-col justify-between rounded-md p-1 text-xs sm:p-1.5 ${
-                total ? levelOf(total)?.className : 'bg-slate-100 text-slate-600'
-              }`}
             >
-              <span>{index + 1}</span>
-              {total !== undefined && (
-                <span className="text-right font-medium whitespace-nowrap">
-                  {formatRoundMoney(total)}
-                </span>
-              )}
+              <button
+                type="button"
+                onClick={() => onSelect(date)}
+                aria-pressed={date === selectedDate}
+                aria-label={`${formatDate(date)}: ${total ? formatMoney(total) : 'no spending'}`}
+                className={`flex h-14 w-full cursor-pointer flex-col justify-between rounded-md p-1 text-xs outline-offset-1 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-blue-600 sm:p-1.5 ${
+                  total ? levelOf(total)?.className : 'bg-slate-100 text-slate-600'
+                } ${date === selectedDate ? 'ring-2 ring-slate-900' : ''}`}
+              >
+                <span className="self-start">{index + 1}</span>
+                {total !== undefined && (
+                  <span className="self-end font-medium whitespace-nowrap">
+                    {formatRoundMoney(total)}
+                  </span>
+                )}
+              </button>
             </li>
           );
         })}

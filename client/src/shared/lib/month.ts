@@ -9,10 +9,11 @@ const toDate = (month: string) => new Date(`${month}-01T00:00:00Z`);
 export const isMonth = (value: unknown): value is string =>
   typeof value === 'string' && MONTH_PATTERN.test(value);
 
-export function currentMonth() {
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' }).format(new Date());
-  return today.slice(0, 7);
-}
+/** Сьогоднішня дата у форматі YYYY-MM-DD. */
+export const currentDate = () =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' }).format(new Date());
+
+export const currentMonth = () => currentDate().slice(0, 7);
 
 export function addMonths(month: string, count: number) {
   const date = toDate(month);
