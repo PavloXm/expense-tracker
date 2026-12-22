@@ -11,9 +11,6 @@ export const CATEGORY_COLORS = [
 ];
 export const FALLBACK_COLOR = '#8f8f8f';
 
-/** Відтінки одного кольору від найдавнішого місяця до найновішого. */
-export const MONTH_SHADES = ['#70c2b6', '#45a99c', '#2a8f83', '#0f766e'];
-
 /** Головний колір сайту, той самий, що й teal-700 у Tailwind. */
 export const ACCENT_COLOR = '#0f766e';
 export const INCOME_COLOR = ACCENT_COLOR;

@@ -36,7 +36,7 @@ client/
   src/
     _app/         глобальні стилі
     _pages/       dashboard
-    widgets/      header, summary-cards, spending-calendar, budget-overview, expense-charts, category-comparison, transaction-search
+    widgets/      header, summary-cards, spending-calendar, budget-overview, transaction-search, expense-charts
     features/     transaction-form, delete-transaction, edit-budgets, switch-currency
     entities/     transaction, category, budget, statistics
     shared/       api, config, currency, lib, ui

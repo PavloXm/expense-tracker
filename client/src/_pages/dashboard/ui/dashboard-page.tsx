@@ -9,7 +9,6 @@ import { CurrencyProvider } from '@/shared/currency/context';
 import { sumMoney } from '@/shared/lib/format';
 import { addDays, addMonths, currentDate, isDate, isMonth, monthsUpTo } from '@/shared/lib/month';
 import { BudgetOverview } from '@/widgets/budget-overview';
-import { CategoryComparison } from '@/widgets/category-comparison';
 import { ExpenseCharts } from '@/widgets/expense-charts';
 import { Header } from '@/widgets/header';
 import { getRecentExpenses, SummaryCards } from '@/widgets/summary-cards';
@@ -109,6 +108,7 @@ export async function DashboardPage({ searchParams }: Props) {
           budgets={budgets}
           spent={spent}
         />
+        <TransactionSearch categories={categories} />
         <ExpenseCharts
           month={month}
           months={monthsUpTo(month, CHART_MONTHS)}
@@ -117,8 +117,6 @@ export async function DashboardPage({ searchParams }: Props) {
           days={days}
           previousDays={previousDays}
         />
-        <CategoryComparison month={month} categories={categoriesBySpending} totals={totals} />
-        <TransactionSearch categories={categories} />
       </main>
     </CurrencyProvider>
   );
