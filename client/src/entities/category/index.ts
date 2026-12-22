@@ -1,0 +1,2 @@
+export { getCategories } from './api/categories';
+export type { Category } from './model/types';
