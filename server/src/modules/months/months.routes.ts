@@ -1,14 +1,14 @@
-import { Router, type Request } from 'express';
+import { Router } from 'express';
 import { z } from 'zod';
 import { monthSchema } from '../../lib/month.js';
-import type { AuthResponse } from '../../middleware/auth.js';
+import { db } from '../../lib/supabase.js';
 
 const monthPageSchema = z.object({ month: monthSchema });
 
 export const monthsRouter = Router();
 
-monthsRouter.get('/', async (_req: Request, res: AuthResponse) => {
-  const { data } = await res.locals.db
+monthsRouter.get('/', async (_req, res) => {
+  const { data } = await db
     .from('month_list')
     .select('month, pinned, has_data')
     .order('month')
@@ -16,18 +16,18 @@ monthsRouter.get('/', async (_req: Request, res: AuthResponse) => {
   res.json(data);
 });
 
-monthsRouter.post('/', async (req: Request, res: AuthResponse) => {
+monthsRouter.post('/', async (req, res) => {
   const { month } = monthPageSchema.parse(req.body);
-  await res.locals.db
+  await db
     .from('month_pages')
-    .upsert({ month }, { onConflict: 'user_id,month', ignoreDuplicates: true })
+    .upsert({ month }, { onConflict: 'month', ignoreDuplicates: true })
     .throwOnError();
   res.status(201).json({ month });
 });
 
 // Прибирає лише сторінку. Операції місяця залишаються.
-monthsRouter.delete('/:month', async (req: Request, res: AuthResponse) => {
+monthsRouter.delete('/:month', async (req, res) => {
   const { month } = monthPageSchema.parse(req.params);
-  await res.locals.db.from('month_pages').delete().eq('month', month).throwOnError();
+  await db.from('month_pages').delete().eq('month', month).throwOnError();
   res.status(204).end();
 });

@@ -5,7 +5,6 @@ import { useState, type FormEvent } from 'react';
 import type { Category } from '@/entities/category';
 import { createTransaction, type TransactionKind } from '@/entities/transaction';
 import { CURRENCY_SYMBOL } from '@/shared/lib/format';
-import { getBrowserToken } from '@/shared/supabase/client';
 import { Button } from '@/shared/ui/button';
 import { controlClass, Field } from '@/shared/ui/field';
 
@@ -38,7 +37,7 @@ export function AddTransactionForm({ categories, month }: Props) {
     setError('');
 
     try {
-      await createTransaction(await getBrowserToken(), {
+      await createTransaction({
         kind,
         amount: Number(form.get('amount')),
         category_id: String(form.get('category_id')),

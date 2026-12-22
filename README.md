@@ -6,23 +6,22 @@
 - `server/`: Express API на TypeScript
 - `supabase/`: SQL-міграції для Postgres
 
-Браузер входить через Supabase Auth і передає токен в API. Сервер перевіряє токен і звертається до бази від імені користувача, тому Row Level Security віддає лише його дані.
+Входу немає: дані спільні, їх бачить, додає й видаляє кожен, хто знає адресу сайту.
 
 ## Локальний запуск
 
 Потрібен Node.js 22 або новіший.
 
 1. Створіть проєкт у [Supabase](https://supabase.com).
-2. Відкрийте SQL Editor і виконайте по черзі всі файли з `supabase/migrations/`. Для прикладу даних виконайте `supabase/test-data.sql` після створення користувача.
-3. Реєстрації на сайті немає. Створіть користувача в Authentication → Users → Add user і вимкніть «Allow new users to sign up» у налаштуваннях Authentication.
-4. Створіть файли змінних і впишіть URL проєкту та publishable key:
+2. Відкрийте SQL Editor і виконайте по черзі всі файли з `supabase/migrations/`. Для прикладу даних виконайте `supabase/test-data.sql`.
+3. Створіть файли змінних і впишіть у `server/.env` URL проєкту та publishable key:
 
    ```sh
    cp server/.env.example server/.env
    cp client/.env.example client/.env.local
    ```
 
-5. Запустіть сервер і клієнт у двох терміналах:
+4. Запустіть сервер і клієнт у двох терміналах:
 
    ```sh
    cd server && npm install && npm run dev   # http://localhost:4000
@@ -34,21 +33,18 @@
 ```
 client/
   app/            маршрути Next.js, лише реекспорт сторінок
-  proxy.ts        оновлення сесії та захист сторінок
   src/
     _app/         глобальні стилі
-    _pages/       dashboard, login
+    _pages/       dashboard
     widgets/      header, month-tabs, summary-cards, spending-calendar, expense-charts, category-comparison
-    features/     auth, add-transaction, delete-transaction, add-month, remove-month
+    features/     add-transaction, delete-transaction, add-month, remove-month
     entities/     transaction, category, month, statistics
-    shared/       api, config, lib, supabase, ui
+    shared/       api, config, lib, ui
 ```
 
 Шар імпортує лише з шарів, розташованих нижче. Шари `app` і `pages` мають префікс `_`, щоб не конфліктувати з папками Next.js.
 
 ## API
-
-Усі маршрути `/api` потребують заголовка `Authorization: Bearer <token>`.
 
 | Метод | Шлях | Опис |
 | --- | --- | --- |
@@ -71,9 +67,8 @@ client/
 | Проєкт | Root Directory | Змінні |
 | --- | --- | --- |
 | API | `server` | `CLIENT_URL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` |
-| Клієнт | `client` | `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
+| Клієнт | `client` | `NEXT_PUBLIC_API_URL` |
 
 1. Задеплойте API. Поки адреса клієнта невідома, вкажіть у `CLIENT_URL` значення `http://localhost:3000`.
 2. Задеплойте клієнт, вказавши адресу API в `NEXT_PUBLIC_API_URL`.
 3. Замініть `CLIENT_URL` на адресу клієнта й передеплойте API.
-4. У Supabase в Authentication → URL Configuration змініть Site URL на адресу клієнта.

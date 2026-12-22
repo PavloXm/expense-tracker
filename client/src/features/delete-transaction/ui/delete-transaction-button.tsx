@@ -3,7 +3,6 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { deleteTransaction } from '@/entities/transaction';
-import { getBrowserToken } from '@/shared/supabase/client';
 
 export function DeleteTransactionButton({ id }: { id: string }) {
   const router = useRouter();
@@ -13,7 +12,7 @@ export function DeleteTransactionButton({ id }: { id: string }) {
     if (!window.confirm('Delete this transaction?')) return;
     setPending(true);
     try {
-      await deleteTransaction(await getBrowserToken(), id);
+      await deleteTransaction(id);
       router.refresh();
     } catch (cause) {
       console.error(cause);

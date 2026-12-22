@@ -3,7 +3,6 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { deleteMonth } from '@/entities/month';
-import { getBrowserToken } from '@/shared/supabase/client';
 
 export function RemoveMonthButton({ month }: { month: string }) {
   const router = useRouter();
@@ -12,7 +11,7 @@ export function RemoveMonthButton({ month }: { month: string }) {
   async function handleClick() {
     setPending(true);
     try {
-      await deleteMonth(await getBrowserToken(), month);
+      await deleteMonth(month);
       router.push('/');
       router.refresh();
     } catch (cause) {

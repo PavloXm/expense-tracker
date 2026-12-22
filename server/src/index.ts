@@ -1,7 +1,6 @@
 import cors from 'cors';
 import express from 'express';
 import { env } from './config/env.js';
-import { requireAuth } from './middleware/auth.js';
 import { errorHandler, notFound } from './middleware/error.js';
 import { categoriesRouter } from './modules/categories/categories.routes.js';
 import { monthsRouter } from './modules/months/months.routes.js';
@@ -18,10 +17,10 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.use('/api/categories', requireAuth, categoriesRouter);
-app.use('/api/months', requireAuth, monthsRouter);
-app.use('/api/stats', requireAuth, statsRouter);
-app.use('/api/transactions', requireAuth, transactionsRouter);
+app.use('/api/categories', categoriesRouter);
+app.use('/api/months', monthsRouter);
+app.use('/api/stats', statsRouter);
+app.use('/api/transactions', transactionsRouter);
 
 app.use(notFound);
 app.use(errorHandler);

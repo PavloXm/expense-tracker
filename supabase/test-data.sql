@@ -2,21 +2,8 @@
 -- Повторний запуск замінює попередні тестові дані, власні записи не змінює.
 -- Видалити тестові дані: delete from public.transactions where note like '[test]%';
 do $$
-declare
-  -- Якщо користувачів кілька, впишіть email потрібного: 'me@example.com'
-  target_email text := null;
-  target_user uuid;
-  users_found int;
 begin
-  select count(*), (array_agg(id))[1] into users_found, target_user
-  from auth.users
-  where target_email is null or email = target_email;
-
-  if users_found <> 1 then
-    raise exception 'Знайдено користувачів: %. Впишіть email у target_email.', users_found;
-  end if;
-
-  delete from public.transactions where user_id = target_user and note like '[test]%';
+  delete from public.transactions where note like '[test]%';
   perform setseed(0.42);
 
   -- materialized: випадкове число потрібне окреме для кожного дня й категорії.
@@ -33,8 +20,8 @@ begin
       (0.10, 'Other expenses', 'Shopping', 20, 180)
     ) as r (chance, category, note, base, spread)
   )
-  insert into public.transactions (user_id, category_id, kind, amount, note, occurred_on)
-  select target_user, c.id, c.kind, round(t.amount::numeric, 2), '[test] ' || t.note, t.day
+  insert into public.transactions (category_id, kind, amount, note, occurred_on)
+  select c.id, c.kind, round(t.amount::numeric, 2), '[test] ' || t.note, t.day
   from (
     -- Регулярні операції раз на місяць.
     select m::date + r.day_offset as day, r.category, r.note, r.base + random() * r.spread as amount

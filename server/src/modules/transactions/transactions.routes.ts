@@ -1,7 +1,7 @@
-import { Router, type Request } from 'express';
+import { Router } from 'express';
 import { HttpError } from '../../lib/http-error.js';
 import { monthRange } from '../../lib/month.js';
-import type { AuthResponse } from '../../middleware/auth.js';
+import { db } from '../../lib/supabase.js';
 import {
   createTransactionSchema,
   listTransactionsSchema,
@@ -13,9 +13,9 @@ const RLS_VIOLATION = '42501';
 
 export const transactionsRouter = Router();
 
-transactionsRouter.get('/', async (req: Request, res: AuthResponse) => {
+transactionsRouter.get('/', async (req, res) => {
   const { month, limit, offset } = listTransactionsSchema.parse(req.query);
-  let query = res.locals.db.from('transactions').select(COLUMNS);
+  let query = db.from('transactions').select(COLUMNS);
   if (month) {
     const { from, before } = monthRange(month);
     query = query.gte('occurred_on', from).lt('occurred_on', before);
@@ -29,8 +29,8 @@ transactionsRouter.get('/', async (req: Request, res: AuthResponse) => {
   res.json(data);
 });
 
-transactionsRouter.get('/summary', async (_req: Request, res: AuthResponse) => {
-  const { data } = await res.locals.db
+transactionsRouter.get('/summary', async (_req, res) => {
+  const { data } = await db
     .from('transaction_summary')
     .select('income, expense, balance')
     .single()
@@ -38,9 +38,9 @@ transactionsRouter.get('/summary', async (_req: Request, res: AuthResponse) => {
   res.json(data);
 });
 
-transactionsRouter.post('/', async (req: Request, res: AuthResponse) => {
+transactionsRouter.post('/', async (req, res) => {
   const input = createTransactionSchema.parse(req.body);
-  const { data, error } = await res.locals.db
+  const { data, error } = await db
     .from('transactions')
     .insert(input)
     .select(COLUMNS)
@@ -53,9 +53,9 @@ transactionsRouter.post('/', async (req: Request, res: AuthResponse) => {
   res.status(201).json(data);
 });
 
-transactionsRouter.delete('/:id', async (req: Request, res: AuthResponse) => {
+transactionsRouter.delete('/:id', async (req, res) => {
   const { id } = transactionIdSchema.parse(req.params);
-  const { data } = await res.locals.db
+  const { data } = await db
     .from('transactions')
     .delete()
     .eq('id', id)

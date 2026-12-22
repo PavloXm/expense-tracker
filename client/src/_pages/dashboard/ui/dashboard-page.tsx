@@ -1,4 +1,3 @@
-import { redirect } from 'next/navigation';
 import { getCategories } from '@/entities/category';
 import { getMonths } from '@/entities/month';
 import { getDailyExpenses, getMonthlyTotals } from '@/entities/statistics';
@@ -7,7 +6,6 @@ import { AddTransactionForm } from '@/features/add-transaction';
 import { DeleteTransactionButton } from '@/features/delete-transaction';
 import { sumMoney } from '@/shared/lib/format';
 import { addMonths, currentMonth, formatMonth, isMonth, monthsUpTo } from '@/shared/lib/month';
-import { getServerToken } from '@/shared/supabase/server';
 import { Card } from '@/shared/ui/card';
 import { CategoryComparison } from '@/widgets/category-comparison';
 import { ExpenseCharts } from '@/widgets/expense-charts';
@@ -23,21 +21,18 @@ interface Props {
 }
 
 export async function DashboardPage({ searchParams }: Props) {
-  const token = await getServerToken();
-  if (!token) redirect('/login');
-
   const { month: requestedMonth } = await searchParams;
   const month = isMonth(requestedMonth) ? requestedMonth : currentMonth();
   const previousMonth = addMonths(month, -1);
 
   const [summary, pages, categories, transactions, totals, days, previousDays] = await Promise.all([
-    getTransactionSummary(token),
-    getMonths(token),
-    getCategories(token),
-    getTransactions(token, month),
-    getMonthlyTotals(token, month, CHART_MONTHS),
-    getDailyExpenses(token, month),
-    getDailyExpenses(token, previousMonth),
+    getTransactionSummary(),
+    getMonths(),
+    getCategories(),
+    getTransactions(month),
+    getMonthlyTotals(month, CHART_MONTHS),
+    getDailyExpenses(month),
+    getDailyExpenses(previousMonth),
   ]);
 
   const expenseCategories = categories.filter((category) => category.kind === 'expense');

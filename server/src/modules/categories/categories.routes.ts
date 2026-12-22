@@ -1,10 +1,10 @@
-import { Router, type Request } from 'express';
-import type { AuthResponse } from '../../middleware/auth.js';
+import { Router } from 'express';
+import { db } from '../../lib/supabase.js';
 
 export const categoriesRouter = Router();
 
-categoriesRouter.get('/', async (_req: Request, res: AuthResponse) => {
-  const { data } = await res.locals.db
+categoriesRouter.get('/', async (_req, res) => {
+  const { data } = await db
     .from('categories')
     .select('id, name, kind')
     .order('created_at')

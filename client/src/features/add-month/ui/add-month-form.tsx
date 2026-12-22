@@ -4,7 +4,6 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { createMonth } from '@/entities/month';
 import { formatMonth } from '@/shared/lib/month';
-import { getBrowserToken } from '@/shared/supabase/client';
 import { Button } from '@/shared/ui/button';
 import { controlClass } from '@/shared/ui/field';
 
@@ -25,7 +24,7 @@ export function AddMonthForm({ options, defaultMonth }: Props) {
     setPending(true);
     setError('');
     try {
-      await createMonth(await getBrowserToken(), month);
+      await createMonth(month);
       router.push(`/?month=${month}`);
       router.refresh();
     } catch (cause) {
