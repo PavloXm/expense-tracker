@@ -53,6 +53,7 @@ client/
 | POST | `/api/categories` | Створити категорію |
 | GET | `/api/transactions?month=2026-12&limit=50&offset=0` | Операції. Необов'язкові фільтри: `month`, `search` (у нотатках), `category_id` |
 | GET | `/api/transactions/summary` | Баланс, доходи, витрати |
+| GET | `/api/transactions/extremes?month=2026-12` | Найбільші й найменші операції. Без `month` за весь час |
 | POST | `/api/transactions` | Створити операцію |
 | PUT | `/api/transactions/:id` | Змінити операцію |
 | DELETE | `/api/transactions/:id` | Видалити операцію |
@@ -61,6 +62,7 @@ client/
 | DELETE | `/api/budgets/:categoryId` | Прибрати ліміт |
 | GET | `/api/rates` | Курс євро до гривні й долара за НБУ |
 | GET | `/api/stats/monthly?to=2026-12&months=6` | Суми за категоріями й місяцями |
+| GET | `/api/stats/totals` | Суми за категоріями за весь час |
 | GET | `/api/stats/daily?month=2026-12` | Витрати за днями |
 
 ## Деплой на Vercel

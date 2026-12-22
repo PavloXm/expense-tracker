@@ -23,6 +23,13 @@ export interface TransactionSummary {
   balance: number;
 }
 
+interface Extremes {
+  largest: Transaction | null;
+  smallest: Transaction | null;
+}
+
+export type TransactionExtremes = Record<TransactionKind, Extremes>;
+
 export interface TransactionFilter {
   month?: string;
   /** Частина нотатки. */

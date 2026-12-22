@@ -1,15 +1,16 @@
 import { getCategories } from '@/entities/category';
 import { getDailyExpenses, getMonthlyTotals } from '@/entities/statistics';
-import { getTransactions, MAX_PAGE_SIZE } from '@/entities/transaction';
+import { getTransactionExtremes } from '@/entities/transaction';
 import { addMonths, currentMonth } from '@/shared/lib/month';
-import { CategoryExpenses, MonthComparison, MonthExtremes } from '@/widgets/expense-charts';
+import { CategoryExpenses, Extremes, MonthComparison } from '@/widgets/expense-charts';
 
 export async function AnalyticsPage() {
   const month = currentMonth();
   const previousMonth = addMonths(month, -1);
-  const [categories, transactions, totals, days, previousDays] = await Promise.all([
+  const [categories, allTime, extremes, totals, days, previousDays] = await Promise.all([
     getCategories(),
-    getTransactions({ month, limit: MAX_PAGE_SIZE }),
+    getTransactionExtremes(),
+    getTransactionExtremes(month),
     getMonthlyTotals(month, 1),
     getDailyExpenses(month),
     getDailyExpenses(previousMonth),
@@ -18,7 +19,7 @@ export async function AnalyticsPage() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="min-w-0 lg:col-span-2">
-        <MonthExtremes month={month} initialTransactions={{ [month]: transactions }} />
+        <Extremes month={month} allTime={allTime} initialExtremes={{ [month]: extremes }} />
       </div>
       <CategoryExpenses
         month={month}

@@ -19,3 +19,5 @@ export const listTransactionsSchema = z.object({
 });
 
 export const transactionIdSchema = z.object({ id: z.uuid() });
+
+export const extremesSchema = z.object({ month: monthSchema.optional() });

@@ -3,12 +3,35 @@ import { HttpError } from '../../lib/http-error.js';
 import { monthRange } from '../../lib/month.js';
 import { db, RLS_VIOLATION } from '../../lib/supabase.js';
 import {
+  extremesSchema,
   listTransactionsSchema,
   transactionIdSchema,
   transactionInputSchema,
 } from './transactions.schema.js';
 
 const COLUMNS = 'id, kind, amount, note, occurred_on, category:categories(id, name)';
+
+type Kind = 'income' | 'expense';
+
+/** Найбільша й найменша операція одного виду. Без місяця шукає за весь час. */
+async function findExtremes(kind: Kind, month?: string) {
+  const findFirst = async (ascending: boolean) => {
+    let query = db.from('transactions').select(COLUMNS).eq('kind', kind);
+    if (month) {
+      const { from, before } = monthRange(month);
+      query = query.gte('occurred_on', from).lt('occurred_on', before);
+    }
+    const { data } = await query
+      .order('amount', { ascending })
+      .order('occurred_on', { ascending: false })
+      .order('id')
+      .limit(1)
+      .throwOnError();
+    return data[0] ?? null;
+  };
+  const [largest, smallest] = await Promise.all([findFirst(false), findFirst(true)]);
+  return { largest, smallest };
+}
 
 /** Помилка запису, зрозуміла клієнту, якщо категорія не підходить. */
 function toWriteError(error: { code: string }) {
@@ -45,6 +68,15 @@ transactionsRouter.get('/summary', async (_req, res) => {
     .single()
     .throwOnError();
   res.json(data);
+});
+
+transactionsRouter.get('/extremes', async (req, res) => {
+  const { month } = extremesSchema.parse(req.query);
+  const [income, expense] = await Promise.all([
+    findExtremes('income', month),
+    findExtremes('expense', month),
+  ]);
+  res.json({ income, expense });
 });
 
 transactionsRouter.post('/', async (req, res) => {
