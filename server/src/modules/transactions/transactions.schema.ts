@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { monthSchema } from '../../lib/month.js';
 
 export const createTransactionSchema = z.object({
   kind: z.enum(['income', 'expense']),
@@ -9,7 +10,8 @@ export const createTransactionSchema = z.object({
 });
 
 export const listTransactionsSchema = z.object({
-  limit: z.coerce.number().int().min(1).max(100).default(50),
+  month: monthSchema.optional(),
+  limit: z.coerce.number().int().min(1).max(500).default(50),
   offset: z.coerce.number().int().min(0).default(0),
 });
 

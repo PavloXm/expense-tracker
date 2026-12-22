@@ -1,5 +1,6 @@
 import { Router, type Request } from 'express';
 import { HttpError } from '../../lib/http-error.js';
+import { monthRange } from '../../lib/month.js';
 import type { AuthResponse } from '../../middleware/auth.js';
 import {
   createTransactionSchema,
@@ -13,10 +14,13 @@ const RLS_VIOLATION = '42501';
 export const transactionsRouter = Router();
 
 transactionsRouter.get('/', async (req: Request, res: AuthResponse) => {
-  const { limit, offset } = listTransactionsSchema.parse(req.query);
-  const { data } = await res.locals.db
-    .from('transactions')
-    .select(COLUMNS)
+  const { month, limit, offset } = listTransactionsSchema.parse(req.query);
+  let query = res.locals.db.from('transactions').select(COLUMNS);
+  if (month) {
+    const { from, before } = monthRange(month);
+    query = query.gte('occurred_on', from).lt('occurred_on', before);
+  }
+  const { data } = await query
     .order('occurred_on', { ascending: false })
     .order('created_at', { ascending: false })
     .order('id')

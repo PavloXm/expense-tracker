@@ -13,7 +13,7 @@
 Потрібен Node.js 22 або новіший.
 
 1. Створіть проєкт у [Supabase](https://supabase.com).
-2. Відкрийте SQL Editor і виконайте вміст `supabase/migrations/20261222000000_init.sql`.
+2. Відкрийте SQL Editor і виконайте по черзі всі файли з `supabase/migrations/`. Для прикладу даних виконайте `supabase/test-data.sql` після реєстрації користувача.
 3. В Authentication → URL Configuration вкажіть Site URL `http://localhost:3000` і додайте Redirect URL `http://localhost:3000/auth/callback`.
 4. Створіть файли змінних і впишіть URL проєкту та publishable key:
 
@@ -38,9 +38,9 @@ client/
   src/
     _app/         глобальні стилі
     _pages/       dashboard, login
-    widgets/      header, summary-cards
-    features/     auth, add-transaction, delete-transaction
-    entities/     transaction, category
+    widgets/      header, month-tabs, summary-cards, spending-calendar, expense-charts, category-comparison
+    features/     auth, add-transaction, delete-transaction, add-month, remove-month
+    entities/     transaction, category, month, statistics
     shared/       api, config, lib, supabase, ui
 ```
 
@@ -54,10 +54,15 @@ client/
 | --- | --- | --- |
 | GET | `/health` | Перевірка роботи сервера |
 | GET | `/api/categories` | Категорії |
-| GET | `/api/transactions?limit=50&offset=0` | Операції |
+| GET | `/api/transactions?month=2026-12&limit=50&offset=0` | Операції, `month` необов'язковий |
 | GET | `/api/transactions/summary` | Баланс, доходи, витрати |
 | POST | `/api/transactions` | Створити операцію |
 | DELETE | `/api/transactions/:id` | Видалити операцію |
+| GET | `/api/months` | Сторінки місяців |
+| POST | `/api/months` | Додати сторінку місяця |
+| DELETE | `/api/months/:month` | Прибрати сторінку, операції залишаються |
+| GET | `/api/stats/monthly?to=2026-12&months=6` | Суми за категоріями й місяцями |
+| GET | `/api/stats/daily?month=2026-12` | Витрати за днями |
 
 ## Деплой на Vercel
 

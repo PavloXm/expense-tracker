@@ -1,8 +1,8 @@
 import { apiRequest } from '@/shared/api/http';
 import type { NewTransaction, Transaction, TransactionSummary } from '../model/types';
 
-export const getTransactions = (token: string) =>
-  apiRequest<Transaction[]>('/transactions', { token });
+export const getTransactions = (token: string, month: string) =>
+  apiRequest<Transaction[]>(`/transactions?month=${month}&limit=500`, { token });
 
 export const getTransactionSummary = (token: string) =>
   apiRequest<TransactionSummary>('/transactions/summary', { token });

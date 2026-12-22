@@ -1,7 +1,24 @@
-const money = new Intl.NumberFormat('uk-UA', { style: 'currency', currency: 'UAH' });
+export const CURRENCY_SYMBOL = '€';
+
+const currency = {
+  style: 'currency',
+  currency: 'EUR',
+  currencyDisplay: 'narrowSymbol',
+} as const;
+
+const money = new Intl.NumberFormat('uk-UA', currency);
+const roundMoney = new Intl.NumberFormat('uk-UA', {
+  ...currency,
+  maximumFractionDigits: 0,
+});
 const date = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'medium', timeZone: 'UTC' });
 
 export const formatMoney = (amount: number) => money.format(amount);
+export const formatRoundMoney = (amount: number) => roundMoney.format(amount);
 
 /** Приймає дату без часу у форматі YYYY-MM-DD. */
 export const formatDate = (isoDate: string) => date.format(new Date(isoDate));
+
+/** Додає суми в центах, щоб не накопичувати похибку дробових чисел. */
+export const sumMoney = (amounts: number[]) =>
+  amounts.reduce((total, amount) => total + Math.round(amount * 100), 0) / 100;

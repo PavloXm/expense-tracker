@@ -4,20 +4,26 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import type { Category } from '@/entities/category';
 import { createTransaction, type TransactionKind } from '@/entities/transaction';
+import { CURRENCY_SYMBOL } from '@/shared/lib/format';
 import { getBrowserToken } from '@/shared/supabase/client';
 import { Button } from '@/shared/ui/button';
 import { controlClass, Field } from '@/shared/ui/field';
 
 // Дату ставимо в браузері: на сервері інший часовий пояс, тож день може відрізнятися.
-function setTodayAsDefault(input: HTMLInputElement | null) {
-  if (!input) return;
+function defaultDate(month: string) {
   const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  input.defaultValue = `${now.getFullYear()}-${month}-${day}`;
+  const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const day = month === thisMonth ? String(now.getDate()).padStart(2, '0') : '01';
+  return `${month}-${day}`;
 }
 
-export function AddTransactionForm({ categories }: { categories: Category[] }) {
+interface Props {
+  categories: Category[];
+  /** Відкритий місяць у форматі YYYY-MM. */
+  month: string;
+}
+
+export function AddTransactionForm({ categories, month }: Props) {
   const router = useRouter();
   const [kind, setKind] = useState<TransactionKind>('expense');
   const [error, setError] = useState('');
@@ -27,6 +33,7 @@ export function AddTransactionForm({ categories }: { categories: Category[] }) {
     event.preventDefault();
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
+    const occurredOn = String(form.get('occurred_on'));
     setPending(true);
     setError('');
 
@@ -36,10 +43,13 @@ export function AddTransactionForm({ categories }: { categories: Category[] }) {
         amount: Number(form.get('amount')),
         category_id: String(form.get('category_id')),
         note: String(form.get('note')).trim() || undefined,
-        occurred_on: String(form.get('occurred_on')),
+        occurred_on: occurredOn,
       });
       formElement.reset();
       setKind('expense');
+      // Якщо операція належить іншому місяцю, відкриваємо його сторінку.
+      const savedMonth = occurredOn.slice(0, 7);
+      if (savedMonth !== month) router.push(`/?month=${savedMonth}`);
       router.refresh();
     } catch (cause) {
       console.error(cause);
@@ -61,7 +71,7 @@ export function AddTransactionForm({ categories }: { categories: Category[] }) {
           <option value="income">Дохід</option>
         </select>
       </Field>
-      <Field label="Сума, грн">
+      <Field label={`Сума, ${CURRENCY_SYMBOL}`}>
         <input
           name="amount"
           type="number"
@@ -85,7 +95,9 @@ export function AddTransactionForm({ categories }: { categories: Category[] }) {
       </Field>
       <Field label="Дата">
         <input
-          ref={setTodayAsDefault}
+          ref={(input) => {
+            if (input) input.defaultValue = defaultDate(month);
+          }}
           name="occurred_on"
           type="date"
           required
