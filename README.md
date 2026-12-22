@@ -35,9 +35,9 @@ client/
   app/            маршрути Next.js, лише реекспорт сторінок
   src/
     _app/         глобальні стилі, спільна обгортка сторінок
-    _pages/       overview, transactions, analytics
+    _pages/       overview, transactions, analytics, settings
     widgets/      header, summary-cards, spending-calendar, budget-overview, expense-charts
-    features/     transaction-form, delete-transaction, edit-budgets, switch-currency
+    features/     transaction-form, delete-transaction, edit-budgets, create-category, switch-currency
     entities/     transaction, category, budget, statistics
     shared/       api, config, currency, lib, ui
 ```

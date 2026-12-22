@@ -1,13 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import Link from 'next/link';
 import type { Budget } from '@/entities/budget';
 import { CategoryIcon, type Category } from '@/entities/category';
-import { BudgetForm } from '@/features/edit-budgets';
+import { ROUTES } from '@/shared/config/routes';
 import { useMoney } from '@/shared/currency/context';
 import { sumMoney } from '@/shared/lib/format';
 import { formatMonth } from '@/shared/lib/month';
-import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 
 interface Props {
@@ -21,7 +20,6 @@ interface Props {
 
 export function BudgetOverview({ month, categories, budgets, spent }: Props) {
   const { formatMoney } = useMoney();
-  const [isEditing, setIsEditing] = useState(false);
   const rows = categories.flatMap((category) => {
     const limit = budgets.find((budget) => budget.category_id === category.id)?.amount;
     if (limit === undefined) return [];
@@ -30,22 +28,14 @@ export function BudgetOverview({ month, categories, budgets, spent }: Props) {
   });
 
   return (
-    <Card
-      title="Budget by category"
-      description={formatMonth(month)}
-      action={
-        !isEditing && (
-          <Button variant="secondary" onClick={() => setIsEditing(true)}>
-            {rows.length > 0 ? 'Edit limits' : 'Set limits'}
-          </Button>
-        )
-      }
-    >
-      {isEditing ? (
-        <BudgetForm categories={categories} budgets={budgets} onClose={() => setIsEditing(false)} />
-      ) : rows.length === 0 ? (
-        <p className="text-sm text-muted">
-          No limits yet. Set a monthly limit to see how much is left.
+    <Card title="Budget by category" description={formatMonth(month)}>
+      {rows.length === 0 ? (
+        <p>
+          No limits yet. Set them in{' '}
+          <Link href={ROUTES.settings} className="text-accent underline hover:text-ink">
+            Settings
+          </Link>
+          .
         </p>
       ) : (
         <ul className="space-y-5">
