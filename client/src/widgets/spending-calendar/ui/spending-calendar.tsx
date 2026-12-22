@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { DailyTotal } from '@/entities/statistics';
 import { formatDate, formatMoney, formatRoundMoney } from '@/shared/lib/format';
-import { addMonths, currentMonth, daysInMonth, firstWeekday, formatMonth } from '@/shared/lib/month';
+import { addMonths, daysInMonth, firstWeekday, formatMonth } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -19,12 +19,13 @@ const navClass =
 
 interface Props {
   month: string;
+  today: string;
   days: DailyTotal[];
   selectedDate: string;
   onSelect: (date: string) => void;
 }
 
-export function SpendingCalendar({ month, days, selectedDate, onSelect }: Props) {
+export function SpendingCalendar({ month, today, days, selectedDate, onSelect }: Props) {
   const totals = new Map(days.map(({ day, total }) => [day, total]));
   const dates = Array.from(
     { length: daysInMonth(month) },
@@ -45,8 +46,12 @@ export function SpendingCalendar({ month, days, selectedDate, onSelect }: Props)
           >
             ‹
           </Link>
-          {month !== currentMonth() && (
-            <Link href="/" scroll={false} className={navClass}>
+          {today.startsWith(month) ? (
+            <button type="button" onClick={() => onSelect(today)} className={navClass}>
+              Today
+            </button>
+          ) : (
+            <Link href={`/?day=${today}`} scroll={false} className={navClass}>
               Today
             </Link>
           )}
@@ -69,6 +74,9 @@ export function SpendingCalendar({ month, days, selectedDate, onSelect }: Props)
       <ol className="mt-1 grid grid-cols-7 gap-1">
         {dates.map((date, index) => {
           const total = totals.get(date);
+          const isFuture = date > today;
+          const emptyClass = isFuture ? 'bg-slate-50 text-slate-400' : 'bg-slate-100 text-slate-600';
+          const status = total ? `: ${formatMoney(total)}` : isFuture ? '' : ': no spending';
           return (
             <li
               key={date}
@@ -79,12 +87,13 @@ export function SpendingCalendar({ month, days, selectedDate, onSelect }: Props)
                 type="button"
                 onClick={() => onSelect(date)}
                 aria-pressed={date === selectedDate}
-                aria-label={`${formatDate(date)}: ${total ? formatMoney(total) : 'no spending'}`}
+                aria-label={`${formatDate(date)}${status}`}
+                aria-current={date === today ? 'date' : undefined}
                 className={`flex h-14 w-full cursor-pointer flex-col justify-between rounded-md p-1 text-xs outline-offset-1 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-blue-600 sm:p-1.5 ${
-                  total ? levelOf(total)?.className : 'bg-slate-100 text-slate-600'
+                  total ? levelOf(total)?.className : emptyClass
                 } ${date === selectedDate ? 'ring-2 ring-slate-900' : ''}`}
               >
-                <span className="self-start">{index + 1}</span>
+                <span className={`self-start ${date === today ? 'font-bold underline underline-offset-2' : ''}`}>{index + 1}</span>
                 {total !== undefined && (
                   <span className="self-end font-medium whitespace-nowrap">
                     {formatRoundMoney(total)}

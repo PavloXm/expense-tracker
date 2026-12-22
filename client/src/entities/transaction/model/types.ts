@@ -22,3 +22,12 @@ export interface TransactionSummary {
   expense: number;
   balance: number;
 }
+
+export interface TransactionFilter {
+  month?: string;
+  /** Частина нотатки. */
+  search?: string;
+  category_id?: string;
+  limit?: number;
+  offset?: number;
+}

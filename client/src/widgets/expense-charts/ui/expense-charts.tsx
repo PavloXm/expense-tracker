@@ -29,7 +29,8 @@ export function ExpenseCharts({ month, months, categories, totals, days, previou
       value: expenses.find((row) => row.category_id === category.id)?.total ?? 0,
       fill: CATEGORY_COLORS[index] ?? FALLBACK_COLOR,
     }))
-    .filter((slice) => slice.value > 0);
+    .filter((slice) => slice.value > 0)
+    .sort((a, b) => b.value - a.value);
 
   const sumOf = (target: string, kind: 'income' | 'expense') =>
     sumMoney(

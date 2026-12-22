@@ -36,9 +36,9 @@ client/
   src/
     _app/         глобальні стилі
     _pages/       dashboard
-    widgets/      header, summary-cards, spending-calendar, expense-charts, category-comparison
-    features/     add-transaction, delete-transaction
-    entities/     transaction, category, statistics
+    widgets/      header, summary-cards, spending-calendar, budget-overview, expense-charts, category-comparison, transaction-search
+    features/     transaction-form, delete-transaction, edit-budgets
+    entities/     transaction, category, budget, statistics
     shared/       api, config, lib, ui
 ```
 
@@ -50,10 +50,14 @@ client/
 | --- | --- | --- |
 | GET | `/health` | Перевірка роботи сервера |
 | GET | `/api/categories` | Категорії |
-| GET | `/api/transactions?month=2026-12&limit=50&offset=0` | Операції, `month` необов'язковий |
+| GET | `/api/transactions?month=2026-12&limit=50&offset=0` | Операції. Необов'язкові фільтри: `month`, `search` (у нотатках), `category_id` |
 | GET | `/api/transactions/summary` | Баланс, доходи, витрати |
 | POST | `/api/transactions` | Створити операцію |
+| PUT | `/api/transactions/:id` | Змінити операцію |
 | DELETE | `/api/transactions/:id` | Видалити операцію |
+| GET | `/api/budgets` | Місячні ліміти за категоріями |
+| PUT | `/api/budgets/:categoryId` | Встановити ліміт |
+| DELETE | `/api/budgets/:categoryId` | Прибрати ліміт |
 | GET | `/api/stats/monthly?to=2026-12&months=6` | Суми за категоріями й місяцями |
 | GET | `/api/stats/daily?month=2026-12` | Витрати за днями |
 

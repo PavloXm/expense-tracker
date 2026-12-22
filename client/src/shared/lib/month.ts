@@ -9,6 +9,13 @@ const toDate = (month: string) => new Date(`${month}-01T00:00:00Z`);
 export const isMonth = (value: unknown): value is string =>
   typeof value === 'string' && MONTH_PATTERN.test(value);
 
+/** Перевіряє, що рядок є справжньою датою YYYY-MM-DD. */
+export function isDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const time = Date.parse(value);
+  return !Number.isNaN(time) && new Date(time).toISOString().startsWith(value);
+}
+
 /** Сьогоднішня дата у форматі YYYY-MM-DD. */
 export const currentDate = () =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' }).format(new Date());

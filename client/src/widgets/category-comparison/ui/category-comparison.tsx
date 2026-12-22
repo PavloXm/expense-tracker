@@ -9,7 +9,7 @@ import { ComparisonBars, type ComparisonRow } from './comparison-bars';
 
 interface Props {
   month: string;
-  /** Категорії витрат. */
+  /** Категорії витрат у порядку показу. */
   categories: Category[];
   totals: MonthlyCategoryTotal[];
 }

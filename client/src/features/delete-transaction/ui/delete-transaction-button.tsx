@@ -2,22 +2,26 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { deleteTransaction } from '@/entities/transaction';
+import { deleteTransaction, type Transaction } from '@/entities/transaction';
 
-export function DeleteTransactionButton({ id }: { id: string }) {
+interface Props {
+  transaction: Transaction;
+  onDeleted: (transaction: Transaction) => void;
+}
+
+export function DeleteTransactionButton({ transaction, onDeleted }: Props) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
 
   async function handleClick() {
-    if (!window.confirm('Delete this transaction?')) return;
     setPending(true);
     try {
-      await deleteTransaction(id);
+      await deleteTransaction(transaction.id);
+      onDeleted(transaction);
       router.refresh();
     } catch (cause) {
       console.error(cause);
       window.alert('Could not delete the transaction.');
-    } finally {
       setPending(false);
     }
   }
@@ -27,7 +31,7 @@ export function DeleteTransactionButton({ id }: { id: string }) {
       type="button"
       onClick={handleClick}
       disabled={pending}
-      className="text-sm text-slate-500 underline hover:text-rose-700 disabled:opacity-50"
+      className="py-1 text-sm text-slate-600 underline hover:text-rose-700 disabled:opacity-50"
     >
       Delete
     </button>
