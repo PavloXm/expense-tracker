@@ -50,4 +50,7 @@ export function formatMonth(month: string) {
   return `${name[0].toUpperCase()}${name.slice(1)} ${month.slice(0, 4)}`;
 }
 
+/** Лише назва місяця, без року. */
+export const formatMonthName = (month: string) => longFormat.format(toDate(month));
+
 export const formatMonthShort = (month: string) => shortFormat.format(toDate(month));

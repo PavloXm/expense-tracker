@@ -1,2 +1,2 @@
-export { getRecentExpenses } from './model/recent-expenses';
-export { SummaryCards } from './ui/summary-cards';
+export { BalanceSummary } from './ui/balance-summary';
+export { MonthSummary } from './ui/month-summary';

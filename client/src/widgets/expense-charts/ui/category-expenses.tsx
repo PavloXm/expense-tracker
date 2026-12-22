@@ -3,11 +3,10 @@
 import { useState } from 'react';
 import type { Category } from '@/entities/category';
 import { getAllTimeTotals, getMonthlyTotals, type CategoryTotal } from '@/entities/statistics';
-import { CATEGORY_COLORS, FALLBACK_COLOR } from '@/shared/config/chart';
 import { ALL_TIME, formatPeriod } from '@/shared/config/period';
 import { useMoney } from '@/shared/currency/context';
-import { sumMoney } from '@/shared/lib/format';
 import { Card } from '@/shared/ui/card';
+import { getCategorySlices } from '../model/category-slices';
 import { useMonthData } from '../model/use-month-data';
 import { CategoryPie } from './category-pie';
 import { MonthSelect } from './month-select';
@@ -17,7 +16,7 @@ const loadTotals = (period: string): Promise<CategoryTotal[]> =>
 
 interface Props {
   month: string;
-  /** Категорії витрат. Колір залежить від місця в цьому списку. */
+  /** Категорії витрат. */
   categories: Category[];
   initialTotals: Record<string, CategoryTotal[]>;
 }
@@ -28,15 +27,7 @@ export function CategoryExpenses({ month, categories, initialTotals }: Props) {
   const { data, hasError } = useMonthData([selected], initialTotals, loadTotals);
 
   const rows = data[selected];
-  const slices = categories
-    .map((category, index) => ({
-      name: category.name,
-      value: rows?.find((row) => row.category_id === category.id)?.total ?? 0,
-      fill: CATEGORY_COLORS[index] ?? FALLBACK_COLOR,
-    }))
-    .filter((slice) => slice.value > 0)
-    .sort((a, b) => b.value - a.value);
-  const total = sumMoney(slices.map((slice) => slice.value));
+  const { slices, total } = getCategorySlices(categories, rows ?? []);
 
   return (
     <Card
