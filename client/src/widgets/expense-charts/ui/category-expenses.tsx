@@ -8,48 +8,34 @@ import { useMoney } from '@/shared/currency/context';
 import { sumMoney } from '@/shared/lib/format';
 import { formatMonth } from '@/shared/lib/month';
 import { Card } from '@/shared/ui/card';
+import { useMonthData } from '../model/use-month-data';
 import { CategoryPie } from './category-pie';
 import { MonthSelect } from './month-select';
 
+const loadTotals = (month: string) => getMonthlyTotals(month, 1);
+
 interface Props {
   month: string;
-  /** Місяці, за які `totals` уже завантажено. */
-  months: string[];
   /** Категорії витрат. Колір залежить від місця в цьому списку. */
   categories: Category[];
-  totals: MonthlyCategoryTotal[];
+  initialTotals: Record<string, MonthlyCategoryTotal[]>;
 }
 
-export function CategoryExpenses({ month, months, categories, totals }: Props) {
+export function CategoryExpenses({ month, categories, initialTotals }: Props) {
   const { formatMoney } = useMoney();
   const [selected, setSelected] = useState(month);
-  const [loaded, setLoaded] = useState<Record<string, MonthlyCategoryTotal[]>>({});
-  const [error, setError] = useState('');
+  const { data, hasError } = useMonthData([selected], initialTotals, loadTotals);
 
-  const rows = months.includes(selected) ? totals : loaded[selected];
+  const rows = data[selected];
   const slices = categories
     .map((category, index) => ({
       name: category.name,
-      value:
-        rows?.find((row) => row.month === selected && row.category_id === category.id)?.total ?? 0,
+      value: rows?.find((row) => row.category_id === category.id)?.total ?? 0,
       fill: CATEGORY_COLORS[index] ?? FALLBACK_COLOR,
     }))
     .filter((slice) => slice.value > 0)
     .sort((a, b) => b.value - a.value);
   const total = sumMoney(slices.map((slice) => slice.value));
-
-  async function choose(target: string) {
-    setSelected(target);
-    setError('');
-    if (months.includes(target)) return;
-    try {
-      const result = await getMonthlyTotals(target, 1);
-      setLoaded((current) => ({ ...current, [target]: result }));
-    } catch (cause) {
-      console.error(cause);
-      setError(`Could not load ${formatMonth(target)}. Please choose it again.`);
-    }
-  }
 
   return (
     <Card
@@ -57,11 +43,11 @@ export function CategoryExpenses({ month, months, categories, totals }: Props) {
       description={rows ? `Total: ${formatMoney(total)}` : 'Total: …'}
     >
       <div className="mb-4">
-        <MonthSelect label="Month" value={selected} onChange={choose} include={[month]} />
+        <MonthSelect label="Month" value={selected} onChange={setSelected} include={[month]} />
       </div>
-      {error ? (
+      {hasError ? (
         <p role="alert" className="text-sm text-rose-700">
-          {error}
+          Could not load {formatMonth(selected)}. Please choose it again.
         </p>
       ) : !rows ? (
         <p className="text-sm text-slate-600">Loading…</p>

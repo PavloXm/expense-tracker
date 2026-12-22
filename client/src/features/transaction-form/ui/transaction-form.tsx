@@ -18,12 +18,12 @@ const NEW_CATEGORY = 'new';
 
 interface Props {
   categories: Category[];
-  /** День нової операції у форматі YYYY-MM-DD. */
+  /** Початкова дата нової операції у форматі YYYY-MM-DD. */
   date: string;
   /** Операція, яку редагують. Без неї форма створює нову. */
   transaction?: Transaction;
-  onSaved?: (date: string) => void;
-  onCancel?: () => void;
+  onSaved: (date: string) => void;
+  onCancel: () => void;
 }
 
 export function TransactionForm({ categories, date, transaction, onSaved, onCancel }: Props) {
@@ -56,8 +56,7 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formElement = event.currentTarget;
-    const form = new FormData(formElement);
+    const form = new FormData(event.currentTarget);
     setPending(true);
     setError('');
 
@@ -67,18 +66,14 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
         amount: Number(form.get('amount')),
         category_id: await resolveCategory(form),
         note: String(form.get('note')).trim() || undefined,
-        occurred_on: String(form.get('occurred_on') ?? date),
+        occurred_on: String(form.get('occurred_on')),
       };
       if (transaction) {
         await updateTransaction(transaction.id, input);
       } else {
         await createTransaction(input);
-        formElement.reset();
-        setKind('expense');
-        setIsNewCategory(false);
-        setAmount(0);
       }
-      onSaved?.(input.occurred_on);
+      onSaved(input.occurred_on);
       router.refresh();
     } catch (cause) {
       console.error(cause);
@@ -164,19 +159,17 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
           />
         </Field>
       </div>
-      {transaction && (
-        <div className="col-span-2">
-          <Field label="Date">
-            <input
-              name="occurred_on"
-              type="date"
-              required
-              defaultValue={transaction.occurred_on}
-              className={controlClass}
-            />
-          </Field>
-        </div>
-      )}
+      <div className="col-span-2">
+        <Field label="Date">
+          <input
+            name="occurred_on"
+            type="date"
+            required
+            defaultValue={transaction?.occurred_on ?? date}
+            className={controlClass}
+          />
+        </Field>
+      </div>
       {error && (
         <p role="alert" className="col-span-2 text-sm text-rose-700">
           {error}
@@ -186,11 +179,9 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
         <Button type="submit" disabled={pending} className="h-11 flex-1">
           {transaction ? 'Save' : 'Add'}
         </Button>
-        {onCancel && (
-          <Button variant="secondary" onClick={onCancel} className="h-11">
-            Cancel
-          </Button>
-        )}
+        <Button variant="secondary" onClick={onCancel} className="h-11">
+          Cancel
+        </Button>
       </div>
     </form>
   );

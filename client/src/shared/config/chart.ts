@@ -13,8 +13,6 @@ export const FALLBACK_COLOR = '#8f8f8f';
 
 /** Головний колір сайту, той самий, що й teal-700 у Tailwind. */
 export const ACCENT_COLOR = '#0f766e';
-export const INCOME_COLOR = ACCENT_COLOR;
-export const EXPENSE_COLOR = '#f47230';
 export const PREVIOUS_COLOR = '#8f8f8f';
 
 export const GRID_COLOR = '#e7e7e7';

@@ -2,7 +2,6 @@
 
 import type { ReactNode } from 'react';
 import { useMoney } from '@/shared/currency/context';
-import { formatDayMonth } from '@/shared/lib/format';
 import type { RecentExpenses } from '../model/recent-expenses';
 
 interface Props {
@@ -10,9 +9,7 @@ interface Props {
   balance: number;
   income: number;
   expense: number;
-  /** Немає для майбутніх місяців. */
-  recent: RecentExpenses | null;
-  today: string;
+  recent: RecentExpenses;
 }
 
 function Change({ total, previousTotal }: RecentExpenses) {
@@ -30,22 +27,13 @@ function Change({ total, previousTotal }: RecentExpenses) {
   );
 }
 
-export function SummaryCards({ balance, income, expense, recent, today }: Props) {
+export function SummaryCards({ balance, income, expense, recent }: Props) {
   const { formatMoney } = useMoney();
   const cards: { label: string; value: number; note?: ReactNode }[] = [
     { label: 'All-time balance', value: balance },
     { label: 'Income this month', value: income },
+    { label: 'Spent in last 30 days', value: recent.total, note: <Change {...recent} /> },
   ];
-  if (recent) {
-    cards.push({
-      label:
-        recent.endDate === today
-          ? 'Spent in last 30 days'
-          : `Spent in 30 days to ${formatDayMonth(recent.endDate)}`,
-      value: recent.total,
-      note: <Change {...recent} />,
-    });
-  }
 
   return (
     <dl className="grid grid-cols-2 gap-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">

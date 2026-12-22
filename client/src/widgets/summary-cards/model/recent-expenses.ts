@@ -5,7 +5,6 @@ import { addDays } from '@/shared/lib/month';
 const PERIOD_DAYS = 30;
 
 export interface RecentExpenses {
-  endDate: string;
   total: number;
   /** Витрати за такий самий період безпосередньо перед цим. */
   previousTotal: number;
@@ -18,7 +17,6 @@ export function getRecentExpenses(days: DailyTotal[], endDate: string): RecentEx
     return sumMoney(days.filter(({ day }) => day >= start && day <= end).map(({ total }) => total));
   };
   return {
-    endDate,
     total: sumUntil(endDate),
     previousTotal: sumUntil(addDays(endDate, -PERIOD_DAYS)),
   };

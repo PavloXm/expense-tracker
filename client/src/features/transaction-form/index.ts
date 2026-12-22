@@ -1,1 +1,2 @@
-export { TransactionForm } from './ui/transaction-form';
+export { AddTransactionButton } from './ui/add-transaction-button';
+export { TransactionDialog } from './ui/transaction-dialog';

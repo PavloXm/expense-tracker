@@ -9,6 +9,7 @@ import {
   type Transaction,
   type TransactionFilter,
 } from '@/entities/transaction';
+import { dayPath } from '@/shared/config/routes';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { controlClass, Field, Select } from '@/shared/ui/field';
@@ -94,7 +95,7 @@ export function TransactionSearch({ categories }: { categories: Category[] }) {
             showDate
             renderIcon={({ category }) => <CategoryIcon name={category.name} />}
             renderAction={({ occurred_on }) => (
-              <Link href={`/?day=${occurred_on}`} className="py-1 text-sm text-teal-700 underline hover:text-teal-900">
+              <Link href={dayPath(occurred_on)} className="py-1 text-sm text-teal-700 underline hover:text-teal-900">
                 Open day
               </Link>
             )}

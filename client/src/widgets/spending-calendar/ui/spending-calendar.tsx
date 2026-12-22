@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { DailyTotal } from '@/entities/statistics';
+import { dayPath } from '@/shared/config/routes';
 import { useMoney } from '@/shared/currency/context';
 import { formatDate } from '@/shared/lib/format';
 import { addMonths, daysInMonth, firstWeekday, formatMonth } from '@/shared/lib/month';
@@ -34,6 +35,9 @@ export function SpendingCalendar({ month, today, days, selectedDate, onSelect }:
     100: `${formatRoundMoney(100)} to ${formatRoundMoney(200)}`,
     200: `${formatRoundMoney(200)} and over`,
   };
+  /** Поточний місяць відкриваємо на сьогодні, інші на першому числі. */
+  const monthPath = (target: string) =>
+    dayPath(today.startsWith(target) ? today : `${target}-01`);
   const totals = new Map(days.map(({ day, total }) => [day, total]));
   const dates = Array.from(
     { length: daysInMonth(month) },
@@ -43,11 +47,11 @@ export function SpendingCalendar({ month, today, days, selectedDate, onSelect }:
   return (
     <Card
       title={formatMonth(month)}
-      description="Choose a day to add or see its transactions"
+      description="Choose a day to see its transactions"
       action={
         <nav aria-label="Month" className="flex gap-2">
           <Link
-            href={`/?month=${addMonths(month, -1)}`}
+            href={monthPath(addMonths(month, -1))}
             scroll={false}
             aria-label="Previous month"
             className={navClass}
@@ -59,12 +63,12 @@ export function SpendingCalendar({ month, today, days, selectedDate, onSelect }:
               Today
             </button>
           ) : (
-            <Link href={`/?day=${today}`} scroll={false} className={navClass}>
+            <Link href={dayPath(today)} scroll={false} className={navClass}>
               Today
             </Link>
           )}
           <Link
-            href={`/?month=${addMonths(month, 1)}`}
+            href={monthPath(addMonths(month, 1))}
             scroll={false}
             aria-label="Next month"
             className={navClass}
