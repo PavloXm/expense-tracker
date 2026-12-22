@@ -51,7 +51,7 @@ interface Props {
   initialExtremes: Record<string, TransactionExtremes>;
 }
 
-/** Найбільші й найменші окремі операції: за весь час, а витрати ще й за місяць. */
+/** Найбільший і найменший дохід за весь час, найбільша витрата за весь час і за місяць. */
 export function Extremes({ month, allTime, initialExtremes }: Props) {
   const [selected, setSelected] = useState(month);
   const { data, hasError } = useMonthData([selected], initialExtremes, getTransactionExtremes);
@@ -66,11 +66,10 @@ export function Extremes({ month, allTime, initialExtremes }: Props) {
             <Row label="Largest income" transaction={allTime.income.largest} />
             <Row label="Smallest income" transaction={allTime.income.smallest} />
             <Row label="Largest expense" transaction={allTime.expense.largest} />
-            <Row label="Smallest expense" transaction={allTime.expense.smallest} />
           </dl>
         </div>
         <div>
-          <h3 className="mb-3 font-bold">Expenses in a month</h3>
+          <h3 className="mb-3 font-bold">Largest expense in a month</h3>
           <MonthSelect label="Month" value={selected} onChange={setSelected} include={[month]} />
           {hasError ? (
             <p role="alert" className="mt-3 text-sm text-alert">
@@ -81,7 +80,6 @@ export function Extremes({ month, allTime, initialExtremes }: Props) {
           ) : (
             <dl className="mt-1 divide-y divide-line">
               <Row label="Largest expense" transaction={monthly.largest} />
-              <Row label="Smallest expense" transaction={monthly.smallest} />
             </dl>
           )}
         </div>
