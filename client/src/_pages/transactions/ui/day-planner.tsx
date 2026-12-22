@@ -6,7 +6,7 @@ import { CategoryIcon, type Category } from '@/entities/category';
 import type { DailyTotal } from '@/entities/statistics';
 import { TransactionList, type Transaction } from '@/entities/transaction';
 import { DeleteTransactionButton, UndoDelete } from '@/features/delete-transaction';
-import { AddTransactionButton, TransactionDialog } from '@/features/transaction-form';
+import { TransactionDialog } from '@/features/transaction-form';
 import { dayPath } from '@/shared/config/routes';
 import { useMoney } from '@/shared/currency/context';
 import { formatDate } from '@/shared/lib/format';
@@ -44,20 +44,7 @@ export function DayPlanner({ month, today, days, categories, transactions }: Pro
         // Дані місяця вже завантажено, тому міняємо лише адресу, без запиту до сервера.
         onSelect={(next) => window.history.replaceState(null, '', dayPath(next))}
       />
-      <Card
-        title={formatDate(date)}
-        description={`Spent: ${formatMoney(spent)}`}
-        action={
-          <AddTransactionButton
-            variant="secondary"
-            categories={categories}
-            date={date}
-            aria-label={`Add on ${formatDate(date)}`}
-          >
-            + Add
-          </AddTransactionButton>
-        }
-      >
+      <Card title={formatDate(date)} description={`Spent: ${formatMoney(spent)}`}>
         <TransactionList
           transactions={transactions.filter(({ occurred_on }) => occurred_on === date)}
           emptyText="No transactions on this day."
