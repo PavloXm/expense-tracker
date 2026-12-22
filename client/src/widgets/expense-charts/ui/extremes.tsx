@@ -51,20 +51,19 @@ interface Props {
   initialExtremes: Record<string, TransactionExtremes>;
 }
 
-/** Найбільший і найменший дохід за весь час, найбільша витрата за весь час і за місяць. */
+/** Найбільший дохід за весь час, найбільша витрата за весь час і за місяць. */
 export function Extremes({ month, allTime, initialExtremes }: Props) {
   const [selected, setSelected] = useState(month);
   const { data, hasError } = useMonthData([selected], initialExtremes, getTransactionExtremes);
   const monthly = data[selected]?.expense;
 
   return (
-    <Card title="Largest and smallest" description="Single transactions">
+    <Card title="Largest transactions">
       <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-2">
         <div>
           <h3 className="font-bold">All time</h3>
           <dl className="mt-1 divide-y divide-line">
             <Row label="Largest income" transaction={allTime.income.largest} />
-            <Row label="Smallest income" transaction={allTime.income.smallest} />
             <Row label="Largest expense" transaction={allTime.expense.largest} />
           </dl>
         </div>
