@@ -65,6 +65,7 @@ export async function DashboardPage({ searchParams }: Props) {
         income={income}
         expense={sumMoney(days.map((day) => day.total))}
         recent={recent}
+        today={today}
       />
       <DayPlanner
         month={month}

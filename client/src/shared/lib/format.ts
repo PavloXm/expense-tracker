@@ -12,12 +12,18 @@ const roundMoney = new Intl.NumberFormat('en-GB', {
   maximumFractionDigits: 0,
 });
 const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const dayMonth = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  timeZone: 'UTC',
+});
 
 export const formatMoney = (amount: number) => money.format(amount);
 export const formatRoundMoney = (amount: number) => roundMoney.format(amount);
 
 /** Приймає дату без часу у форматі YYYY-MM-DD. */
 export const formatDate = (isoDate: string) => date.format(new Date(isoDate));
+export const formatDayMonth = (isoDate: string) => dayMonth.format(new Date(isoDate));
 
 /** Додає суми в центах, щоб не накопичувати похибку дробових чисел. */
 export const sumMoney = (amounts: number[]) =>
