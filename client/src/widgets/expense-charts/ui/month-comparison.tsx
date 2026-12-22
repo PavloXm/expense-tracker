@@ -55,12 +55,12 @@ export function MonthComparison({ month, previousMonth, initialDays }: Props) {
         previousName={formatMonth(second)}
       />
       {emptyMonths.length > 0 && (
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-muted">
           No expenses in {emptyMonths.map(formatMonth).join(' or ')}.
         </p>
       )}
       {hasError && (
-        <p role="alert" className="mt-2 text-sm text-rose-700">
+        <p role="alert" className="mt-2 text-sm text-alert">
           Could not load the chosen months. Please choose them again.
         </p>
       )}

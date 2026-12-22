@@ -1,8 +1,8 @@
 import type { ComponentProps } from 'react';
 
 const VARIANTS = {
-  primary: 'bg-teal-700 text-white hover:bg-teal-800',
-  secondary: 'border border-slate-300 bg-white hover:bg-slate-100',
+  primary: 'bg-accent text-white hover:bg-ink',
+  secondary: 'border border-ink bg-white hover:bg-wash',
 };
 
 interface Props extends ComponentProps<'button'> {
@@ -13,7 +13,7 @@ export function Button({ className = '', type = 'button', variant = 'primary', .
   return (
     <button
       type={type}
-      className={`rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
+      className={`px-4 py-2 text-sm font-bold disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
       {...props}
     />
   );

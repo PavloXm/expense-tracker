@@ -12,45 +12,38 @@ interface Props {
   recent: RecentExpenses;
 }
 
-function Change({ total, previousTotal }: RecentExpenses) {
+function changeText({ total, previousTotal }: RecentExpenses) {
   if (total === 0 || previousTotal === 0) return null;
   const percent = Math.round((total / previousTotal - 1) * 100);
   if (percent === 0) return 'Same as the 30 days before';
-  const isMore = percent > 0;
-  return (
-    <>
-      <span className={`font-semibold ${isMore ? 'text-amber-700' : 'text-teal-700'}`}>
-        {isMore ? '↑' : '↓'} {Math.abs(percent)}% {isMore ? 'more' : 'less'}
-      </span>{' '}
-      than the 30 days before
-    </>
-  );
+  return `${Math.abs(percent)}% ${percent > 0 ? 'more' : 'less'} than the 30 days before`;
 }
 
 export function SummaryCards({ balance, income, expense, recent }: Props) {
   const { formatMoney } = useMoney();
-  const cards: { label: string; value: number; note?: ReactNode }[] = [
-    { label: 'All-time balance', value: balance },
+  const rows: { label: string; value: number; note?: ReactNode }[] = [
     { label: 'Income this month', value: income },
-    { label: 'Spent in last 30 days', value: recent.total, note: <Change {...recent} /> },
+    { label: 'Spent in last 30 days', value: recent.total, note: changeText(recent) },
+    { label: 'All-time balance', value: balance },
   ];
 
   return (
-    <dl className="grid grid-cols-2 gap-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-      <div className="col-span-2 rounded-xl bg-teal-700 p-4 text-white lg:col-span-1">
-        <dt className="text-sm">Expenses this month</dt>
-        <dd className="mt-1 text-4xl font-semibold">{formatMoney(expense)}</dd>
+    <dl className="grid items-end gap-x-12 gap-y-6 lg:grid-cols-2">
+      <div>
+        <dt>Expenses this month</dt>
+        <dd className="font-display text-6xl leading-none font-extrabold tracking-tight text-accent sm:text-8xl">
+          {formatMoney(expense)}
+        </dd>
       </div>
-      {cards.map(({ label, value, note }) => (
-        <div
-          key={label}
-          className="rounded-xl border border-slate-200 bg-white p-4 max-lg:last:even:col-span-2"
-        >
-          <dt className="text-sm text-slate-600">{label}</dt>
-          <dd className="mt-1 text-xl font-semibold">{formatMoney(value)}</dd>
-          {note && <dd className="mt-1 text-sm text-slate-600">{note}</dd>}
-        </div>
-      ))}
+      <div className="divide-y divide-line">
+        {rows.map(({ label, value, note }) => (
+          <div key={label} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-2">
+            <dt>{label}</dt>
+            <dd className="font-display text-2xl font-bold">{formatMoney(value)}</dd>
+            {note && <dd className="col-span-2 text-sm text-muted">{note}</dd>}
+          </div>
+        ))}
+      </div>
     </dl>
   );
 }

@@ -83,7 +83,7 @@ export function TransactionSearch({ categories }: { categories: Category[] }) {
         </Button>
       </form>
       {error && (
-        <p role="alert" className="mt-4 text-sm text-rose-700">
+        <p role="alert" className="mt-4 text-sm text-alert">
           {error}
         </p>
       )}
@@ -95,7 +95,7 @@ export function TransactionSearch({ categories }: { categories: Category[] }) {
             showDate
             renderIcon={({ category }) => <CategoryIcon name={category.name} />}
             renderAction={({ occurred_on }) => (
-              <Link href={dayPath(occurred_on)} className="py-1 text-sm text-teal-700 underline hover:text-teal-900">
+              <Link href={dayPath(occurred_on)} className="py-1 text-sm text-accent underline hover:text-ink">
                 Open day
               </Link>
             )}

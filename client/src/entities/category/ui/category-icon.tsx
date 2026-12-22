@@ -25,9 +25,5 @@ const ICONS: Record<string, LucideIcon> = {
 /** Для невідомої категорії показує загальну іконку. */
 export function CategoryIcon({ name }: { name: string }) {
   const Icon = ICONS[name] ?? Tag;
-  return (
-    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
-      <Icon aria-hidden className="size-4.5" />
-    </span>
-  );
+  return <Icon aria-hidden strokeWidth={1.75} className="size-5 shrink-0 text-muted" />;
 }

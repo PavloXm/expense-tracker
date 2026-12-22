@@ -33,10 +33,10 @@ export function CategoryPie({ slices, total }: { slices: CategorySlice[]; total:
       <ul className="space-y-2 text-sm">
         {slices.map((slice) => (
           <li key={slice.name} className="flex items-center gap-2">
-            <span className="size-3 shrink-0 rounded-sm" style={{ background: slice.fill }} />
+            <span className="size-3 shrink-0" style={{ background: slice.fill }} />
             <span className="min-w-0 flex-1">{slice.name}</span>
             <span className="tabular-nums whitespace-nowrap">{formatMoney(slice.value)}</span>
-            <span className="w-10 text-right text-slate-600 tabular-nums">
+            <span className="w-10 text-right text-muted tabular-nums">
               {Math.round((slice.value / total) * 100)}%
             </span>
           </li>

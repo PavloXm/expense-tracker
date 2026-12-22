@@ -25,17 +25,17 @@ export function Navigation({ categories }: { categories: Category[] }) {
   const day = useSearchParams().get('day');
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 max-sm:border-0">
-      <nav aria-label="Pages" className="flex gap-1 max-sm:w-full max-sm:border-b max-sm:border-slate-200">
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+      <nav aria-label="Pages" className="flex gap-6">
         {LINKS.map(({ href, label }) => (
           <Link
             key={href}
             href={href}
             aria-current={pathname === href ? 'page' : undefined}
-            className={`-mb-px border-b-2 px-3 py-3 text-sm font-medium ${
+            className={`border-b-3 py-2 ${
               pathname === href
-                ? 'border-teal-700 text-teal-700'
-                : 'border-transparent text-slate-600 hover:text-slate-900'
+                ? 'border-accent font-bold'
+                : 'border-transparent text-muted hover:text-ink'
             }`}
           >
             <LinkLabel label={label} />
@@ -45,7 +45,7 @@ export function Navigation({ categories }: { categories: Category[] }) {
       <AddTransactionButton
         categories={categories}
         date={isDate(day) ? day : undefined}
-        className="max-sm:h-11 max-sm:w-full sm:mb-2"
+        className="max-sm:h-11 max-sm:w-full"
       >
         + Add transaction
       </AddTransactionButton>

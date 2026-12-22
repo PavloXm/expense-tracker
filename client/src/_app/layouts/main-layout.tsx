@@ -27,9 +27,9 @@ export async function MainLayout({ children }: { children: ReactNode }) {
       initialCurrency={isCurrency(savedCurrency) ? savedCurrency : BASE_CURRENCY}
       rates={rates}
     >
-      <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-8">
+      <div className="mx-auto max-w-6xl space-y-8 px-4 pt-5 pb-16 sm:px-8 sm:pt-8">
         <Header isDemo={testTransactions.length > 0} categories={categories} />
-        <main className="space-y-6">{children}</main>
+        <main className="space-y-12">{children}</main>
       </div>
     </CurrencyProvider>
   );

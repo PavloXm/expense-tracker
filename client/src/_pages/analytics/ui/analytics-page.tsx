@@ -17,7 +17,7 @@ export async function AnalyticsPage() {
   ]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid items-start gap-12 lg:grid-cols-2">
       <div className="min-w-0 lg:col-span-2">
         <Extremes month={month} allTime={allTime} initialExtremes={{ [month]: extremes }} />
       </div>

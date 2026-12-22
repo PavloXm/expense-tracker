@@ -13,7 +13,7 @@ export function RecentTransactions({ transactions }: { transactions: Transaction
       action={
         <Link
           href={ROUTES.transactions}
-          className="py-1 text-sm text-teal-700 underline hover:text-teal-900"
+          className="py-1 text-sm text-accent underline hover:text-ink"
         >
           See all
         </Link>

@@ -111,7 +111,7 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
           className={controlClass}
         />
         {currency !== BASE_CURRENCY && amount > 0 && (
-          <span className="text-slate-600">≈ {formatMoney(amount)}</span>
+          <span className="text-muted">≈ {formatMoney(amount)}</span>
         )}
       </Field>
       <div className="col-span-2 sm:col-span-1">
@@ -171,7 +171,7 @@ export function TransactionForm({ categories, date, transaction, onSaved, onCanc
         </Field>
       </div>
       {error && (
-        <p role="alert" className="col-span-2 text-sm text-rose-700">
+        <p role="alert" className="col-span-2 text-sm text-alert">
           {error}
         </p>
       )}

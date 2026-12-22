@@ -11,9 +11,9 @@ export const CATEGORY_COLORS = [
 ];
 export const FALLBACK_COLOR = '#8f8f8f';
 
-/** Головний колір сайту, той самий, що й teal-700 у Tailwind. */
-export const ACCENT_COLOR = '#0f766e';
+/** Головний колір сайту, той самий, що й --color-accent у globals.css. */
+export const ACCENT_COLOR = '#1f5a3d';
 export const PREVIOUS_COLOR = '#8f8f8f';
 
-export const GRID_COLOR = '#e7e7e7';
-export const AXIS_TICK = { fill: '#666666', fontSize: 12 };
+export const GRID_COLOR = '#e3e6df';
+export const AXIS_TICK = { fill: '#5c6159', fontSize: 12 };

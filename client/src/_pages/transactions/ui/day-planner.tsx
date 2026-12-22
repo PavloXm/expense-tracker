@@ -35,7 +35,7 @@ export function DayPlanner({ month, today, days, categories, transactions }: Pro
   const spent = days.find(({ day }) => day === date)?.total ?? 0;
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
+    <div className="grid items-start gap-12 lg:grid-cols-[3fr_2fr]">
       <SpendingCalendar
         month={month}
         today={today}
@@ -67,7 +67,7 @@ export function DayPlanner({ month, today, days, categories, transactions }: Pro
               <button
                 type="button"
                 onClick={() => setEditing(transaction)}
-                className="py-1 text-sm text-teal-700 underline hover:text-teal-900"
+                className="py-1 text-sm text-accent underline hover:text-ink"
               >
                 Edit
               </button>

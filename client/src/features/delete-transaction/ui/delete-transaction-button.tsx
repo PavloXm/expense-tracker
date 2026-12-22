@@ -31,7 +31,7 @@ export function DeleteTransactionButton({ transaction, onDeleted }: Props) {
       type="button"
       onClick={handleClick}
       disabled={pending}
-      className="py-1 text-sm text-slate-600 underline hover:text-rose-700 disabled:opacity-50"
+      className="py-1 text-sm text-muted underline hover:text-alert disabled:opacity-50"
     >
       Delete
     </button>

@@ -1,17 +1,36 @@
 @import 'tailwindcss';
 
-/* Точні відтінки головного кольору: стандартні в Tailwind 4 трохи яскравіші. */
-@theme {
-  --color-teal-100: #ccfbf1;
-  --color-teal-300: #5eead4;
-  --color-teal-700: #0f766e;
+/* Вигляд облікової книги: чорнило, лінії й один зелений. */
+@theme inline {
+  --font-sans: var(--font-text), sans-serif;
+  --font-display: var(--font-condensed), sans-serif;
 }
 
-/* Рамка фокуса в головному кольорі. */
-:focus-visible {
-  @apply outline-2 outline-offset-1 outline-teal-700;
+@theme {
+  --color-ink: #1b1d1a;
+  --color-muted: #5c6159;
+  --color-line: #cfd3ca;
+  --color-wash: #f0f2ed;
+  --color-accent: #1f5a3d;
+  --color-accent-mid: #9dc6a9;
+  --color-accent-soft: #deebdf;
+  --color-alert: #b3261e;
+}
+
+/* Sofia Sans дрібніший за системні шрифти, тож збільшуємо весь масштаб. */
+html {
+  font-size: 106.25%;
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply bg-white text-ink antialiased;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent;
+}
+
+button:not(:disabled),
+select {
+  @apply cursor-pointer;
 }

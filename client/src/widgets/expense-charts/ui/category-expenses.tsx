@@ -53,15 +53,15 @@ export function CategoryExpenses({ month, categories, initialTotals }: Props) {
         />
       </div>
       {hasError ? (
-        <p role="alert" className="text-sm text-rose-700">
+        <p role="alert" className="text-sm text-alert">
           Could not load {formatPeriod(selected)}. Please choose it again.
         </p>
       ) : !rows ? (
-        <p className="text-sm text-slate-600">Loading…</p>
+        <p className="text-sm text-muted">Loading…</p>
       ) : slices.length > 0 ? (
         <CategoryPie slices={slices} total={total} />
       ) : (
-        <p className="text-sm text-slate-600">No expenses in {formatPeriod(selected)}.</p>
+        <p className="text-sm text-muted">No expenses in {formatPeriod(selected)}.</p>
       )}
     </Card>
   );

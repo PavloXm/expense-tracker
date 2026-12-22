@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { CategoryIcon } from '@/entities/category';
 import {
   getTransactionExtremes,
   type Transaction,
@@ -16,35 +15,32 @@ import { Card } from '@/shared/ui/card';
 import { useMonthData } from '../model/use-month-data';
 import { MonthSelect } from './month-select';
 
-interface TileProps {
+interface RowProps {
   label: string;
   transaction: Transaction | null;
 }
 
-function Tile({ label, transaction }: TileProps) {
+function Row({ label, transaction }: RowProps) {
   const { formatMoney } = useMoney();
   return (
-    <div className="min-w-0 rounded-lg border border-slate-200 p-4">
-      <dt className="text-sm text-slate-600">{label}</dt>
-      {transaction ? (
-        <>
-          <dd className="mt-1 text-xl font-semibold">{formatMoney(transaction.amount)}</dd>
-          <dd className="mt-3 flex items-center gap-3 text-sm">
-            <CategoryIcon name={transaction.category.name} />
-            <span className="min-w-0">
-              <span className="block font-medium break-words">{transaction.category.name}</span>
-              <Link
-                href={dayPath(transaction.occurred_on)}
-                className="text-teal-700 underline hover:text-teal-900"
-              >
-                {formatDate(transaction.occurred_on)}
-              </Link>
-            </span>
-          </dd>
-        </>
-      ) : (
-        <dd className="mt-1 text-sm">No records</dd>
-      )}
+    <div className="flex items-baseline gap-4 py-2.5">
+      <dt className="min-w-0 flex-1">
+        {label}
+        {transaction && (
+          <span className="block text-sm text-muted">
+            {transaction.category.name},{' '}
+            <Link
+              href={dayPath(transaction.occurred_on)}
+              className="text-accent underline hover:text-ink"
+            >
+              {formatDate(transaction.occurred_on)}
+            </Link>
+          </span>
+        )}
+      </dt>
+      <dd className={transaction ? 'font-display text-2xl font-bold' : 'text-muted'}>
+        {transaction ? formatMoney(transaction.amount) : 'No records'}
+      </dd>
     </div>
   );
 }
@@ -63,31 +59,32 @@ export function Extremes({ month, allTime, initialExtremes }: Props) {
 
   return (
     <Card title="Largest and smallest" description="Single transactions">
-      <h3 className="mb-3 text-sm font-semibold">All time</h3>
-      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Tile label="Largest income" transaction={allTime.income.largest} />
-        <Tile label="Smallest income" transaction={allTime.income.smallest} />
-        <Tile label="Largest expense" transaction={allTime.expense.largest} />
-        <Tile label="Smallest expense" transaction={allTime.expense.smallest} />
-      </dl>
-
-      <h3 className="mt-6 mb-3 text-sm font-semibold">Expenses in a month</h3>
-      <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="sm:col-span-2">
-          <MonthSelect label="Month" value={selected} onChange={setSelected} include={[month]} />
-        </div>
-        {hasError ? (
-          <p role="alert" className="text-sm text-rose-700 sm:col-span-2">
-            Could not load {formatMonth(selected)}. Please choose it again.
-          </p>
-        ) : !monthly ? (
-          <p className="text-sm text-slate-600 sm:col-span-2">Loading…</p>
-        ) : (
-          <dl className="grid gap-4 sm:col-span-2 sm:grid-cols-2">
-            <Tile label="Largest expense" transaction={monthly.largest} />
-            <Tile label="Smallest expense" transaction={monthly.smallest} />
+      <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-2">
+        <div>
+          <h3 className="font-bold">All time</h3>
+          <dl className="mt-1 divide-y divide-line">
+            <Row label="Largest income" transaction={allTime.income.largest} />
+            <Row label="Smallest income" transaction={allTime.income.smallest} />
+            <Row label="Largest expense" transaction={allTime.expense.largest} />
+            <Row label="Smallest expense" transaction={allTime.expense.smallest} />
           </dl>
-        )}
+        </div>
+        <div>
+          <h3 className="mb-3 font-bold">Expenses in a month</h3>
+          <MonthSelect label="Month" value={selected} onChange={setSelected} include={[month]} />
+          {hasError ? (
+            <p role="alert" className="mt-3 text-sm text-alert">
+              Could not load {formatMonth(selected)}. Please choose it again.
+            </p>
+          ) : !monthly ? (
+            <p className="mt-3 text-sm text-muted">Loading…</p>
+          ) : (
+            <dl className="mt-1 divide-y divide-line">
+              <Row label="Largest expense" transaction={monthly.largest} />
+              <Row label="Smallest expense" transaction={monthly.smallest} />
+            </dl>
+          )}
+        </div>
       </div>
     </Card>
   );

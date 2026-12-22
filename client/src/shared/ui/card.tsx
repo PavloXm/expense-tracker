@@ -8,13 +8,14 @@ interface Props {
   children: ReactNode;
 }
 
+/** Розділ сторінки, відкреслений лінією зверху. */
 export function Card({ title, description, action, children }: Props) {
   return (
-    <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
-      <div className="flex items-start justify-between gap-4">
+    <section className="min-w-0 border-t-2 border-ink pt-3">
+      <div className="flex min-h-10 items-start justify-between gap-4">
         <div>
-          <h2 className="font-semibold">{title}</h2>
-          {description && <p className="text-sm text-slate-600">{description}</p>}
+          <h2 className="font-display text-2xl leading-tight font-bold">{title}</h2>
+          {description && <p className="text-sm text-muted">{description}</p>}
         </div>
         {action}
       </div>

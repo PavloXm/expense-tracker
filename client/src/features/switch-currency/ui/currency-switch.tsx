@@ -9,11 +9,11 @@ export function CurrencySwitch() {
   const { currency, rates, setCurrency } = useMoney();
 
   return (
-    <div className="space-y-1">
+    <div>
       <div
         role="group"
         aria-label="Currency"
-        className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5"
+        className="flex gap-4"
       >
         {CURRENCIES.map((option) => (
           <button
@@ -22,15 +22,17 @@ export function CurrencySwitch() {
             aria-pressed={option === currency}
             disabled={option !== BASE_CURRENCY && !rates}
             onClick={() => setCurrency(option)}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium disabled:opacity-50 ${
-              option === currency ? 'bg-teal-700 text-white' : 'hover:bg-slate-100'
+            className={`py-1 text-sm disabled:opacity-50 ${
+              option === currency
+                ? 'font-bold underline decoration-2 underline-offset-4'
+                : 'text-muted hover:text-ink'
             }`}
           >
             {LABELS[option]}
           </button>
         ))}
       </div>
-      {!rates && <p className="text-sm text-slate-600">Exchange rates are unavailable.</p>}
+      {!rates && <p className="text-sm text-muted">Exchange rates are unavailable.</p>}
     </div>
   );
 }

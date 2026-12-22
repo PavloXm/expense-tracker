@@ -44,10 +44,10 @@ export function BudgetForm({ categories, budgets, onClose }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-muted">
         Monthly limit, {BASE_SYMBOL}. Leave a field empty for no limit.
       </p>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         {categories.map((category) => (
           <Field key={category.id} label={category.name}>
             <input
@@ -64,7 +64,7 @@ export function BudgetForm({ categories, budgets, onClose }: Props) {
         ))}
       </div>
       {error && (
-        <p role="alert" className="text-sm text-rose-700">
+        <p role="alert" className="text-sm text-alert">
           {error}
         </p>
       )}

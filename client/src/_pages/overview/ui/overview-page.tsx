@@ -43,17 +43,19 @@ export async function OverviewPage() {
         // 60 днів завжди вміщуються в три місяці.
         recent={getRecentExpenses([...olderDays, ...previousDays, ...days], today)}
       />
-      <BudgetOverview
-        month={month}
-        categories={categoriesBySpending}
-        budgets={budgets}
-        spent={spent}
-      />
-      <RecentTransactions
-        transactions={latest
-          .filter(({ occurred_on }) => occurred_on <= today)
-          .slice(0, RECENT_COUNT)}
-      />
+      <div className="grid items-start gap-x-12 gap-y-12 lg:grid-cols-2">
+        <BudgetOverview
+          month={month}
+          categories={categoriesBySpending}
+          budgets={budgets}
+          spent={spent}
+        />
+        <RecentTransactions
+          transactions={latest
+            .filter(({ occurred_on }) => occurred_on <= today)
+            .slice(0, RECENT_COUNT)}
+        />
+      </div>
     </>
   );
 }

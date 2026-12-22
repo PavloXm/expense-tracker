@@ -46,7 +46,7 @@ export function UndoDelete({ transaction, onClose }: Props) {
   return (
     <div
       role="status"
-      className="fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-md items-center gap-4 rounded-lg bg-slate-900 px-4 py-3 text-sm text-white shadow-lg"
+      className="fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-md items-center gap-4 bg-ink px-4 py-3 text-sm text-white"
     >
       <span className="flex-1">
         {status === 'failed'

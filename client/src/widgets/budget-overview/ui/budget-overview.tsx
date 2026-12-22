@@ -44,28 +44,28 @@ export function BudgetOverview({ month, categories, budgets, spent }: Props) {
       {isEditing ? (
         <BudgetForm categories={categories} budgets={budgets} onClose={() => setIsEditing(false)} />
       ) : rows.length === 0 ? (
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-muted">
           No limits yet. Set a monthly limit to see how much is left.
         </p>
       ) : (
-        <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+        <ul className="space-y-5">
           {rows.map(({ category, limit, used, left }) => (
-            <li key={category.id} className="flex items-center gap-3 text-sm">
+            <li key={category.id} className="flex items-start gap-3">
               <CategoryIcon name={category.name} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap justify-between gap-x-4">
                   <span className="font-medium">{category.name}</span>
-                  <span className={left < 0 ? 'font-medium text-red-700' : ''}>
+                  <span className={left < 0 ? 'font-bold text-alert' : ''}>
                     {left < 0 ? `${formatMoney(-left)} over` : `${formatMoney(left)} left`}
                   </span>
                 </div>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
+                <div className="mt-1.5 h-1.5 bg-wash">
                   <div
-                    className={`h-full rounded-full ${left < 0 ? 'bg-red-600' : 'bg-teal-700'}`}
+                    className={`h-full ${left < 0 ? 'bg-alert' : 'bg-accent'}`}
                     style={{ width: `${Math.min(used / limit, 1) * 100}%` }}
                   />
                 </div>
-                <p className="mt-1 text-slate-600">
+                <p className="mt-1 text-sm text-muted">
                   Spent {formatMoney(used)} of {formatMoney(limit)}
                 </p>
               </div>

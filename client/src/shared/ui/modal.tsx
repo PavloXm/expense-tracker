@@ -25,9 +25,9 @@ export function Modal({ title, onClose, children }: Props) {
       ref={ref}
       aria-labelledby={titleId}
       onCancel={onClose}
-      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-900/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-lg border-2 border-ink bg-white p-5 text-ink backdrop:bg-ink/40"
     >
-      <h2 id={titleId} className="mb-4 pr-10 text-lg font-semibold">
+      <h2 id={titleId} className="mb-4 pr-10 font-display text-2xl font-bold">
         {title}
       </h2>
       {children}
@@ -36,7 +36,7 @@ export function Modal({ title, onClose, children }: Props) {
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute top-3 right-3 flex size-10 items-center justify-center rounded-lg text-2xl leading-none text-slate-600 hover:bg-slate-100"
+        className="absolute top-3 right-3 flex size-10 items-center justify-center text-2xl leading-none text-muted hover:bg-wash"
       >
         ×
       </button>

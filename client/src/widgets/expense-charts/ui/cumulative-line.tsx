@@ -41,14 +41,14 @@ export function CumulativeLine({ data, currentName, previousName }: Props) {
         />
         <Tooltip
           offset={16}
-          contentStyle={{ padding: '6px 10px', fontSize: 12, borderRadius: 8 }}
+          contentStyle={{ padding: '6px 10px', fontSize: 12 }}
           itemStyle={{ padding: 0 }}
           labelFormatter={(day) => `Day ${day}`}
           formatter={(value) => formatConverted(Number(value))}
         />
         <Legend
           itemSorter={null}
-          formatter={(name) => <span className="text-sm text-slate-600">{name}</span>}
+          formatter={(name) => <span className="text-sm text-muted">{name}</span>}
         />
         <Line
           dataKey="previous"
@@ -62,7 +62,7 @@ export function CumulativeLine({ data, currentName, previousName }: Props) {
           dataKey="current"
           name={currentName}
           stroke={ACCENT_COLOR}
-          strokeWidth={2}
+          strokeWidth={3}
           dot={false}
           isAnimationActive={false}
         />
