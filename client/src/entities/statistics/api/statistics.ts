@@ -4,8 +4,9 @@ import type { CategoryTotal, DailyTotal, MonthlyCategoryTotal } from '../model/t
 export const getMonthlyTotals = (to: string, months: number) =>
   apiRequest<MonthlyCategoryTotal[]>(`/stats/monthly?to=${to}&months=${months}`);
 
-/** Суми за весь час. */
-export const getAllTimeTotals = () => apiRequest<CategoryTotal[]>('/stats/totals');
+/** Без проміжку рахує за весь час. Обидва дні проміжку включно. */
+export const getCategoryTotals = (range: { from: string; to: string } | null) =>
+  apiRequest<CategoryTotal[]>(`/stats/totals${range ? `?from=${range.from}&to=${range.to}` : ''}`);
 
 export const getDailyExpenses = (month: string) =>
   apiRequest<DailyTotal[]>(`/stats/daily?month=${month}`);

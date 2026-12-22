@@ -63,7 +63,7 @@ client/
 | DELETE | `/api/budgets/:categoryId` | Прибрати ліміт |
 | GET | `/api/rates` | Курс євро до гривні й долара за НБУ |
 | GET | `/api/stats/monthly?to=2026-12&months=6` | Суми за категоріями й місяцями |
-| GET | `/api/stats/totals` | Суми за категоріями за весь час |
+| GET | `/api/stats/totals?from=2026-12-01&to=2026-12-15` | Суми за категоріями за проміжок. Без дат за весь час |
 | GET | `/api/stats/daily?month=2026-12` | Витрати за днями |
 
 ## Деплой на Vercel
