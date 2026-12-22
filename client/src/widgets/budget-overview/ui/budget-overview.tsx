@@ -10,13 +10,6 @@ import { formatMonth } from '@/shared/lib/month';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 
-const NEAR_LIMIT = 0.8;
-
-function barColor(share: number) {
-  if (share > 1) return 'bg-red-600';
-  return share >= NEAR_LIMIT ? 'bg-amber-500' : 'bg-teal-700';
-}
-
 interface Props {
   month: string;
   /** Категорії витрат у порядку показу. */
@@ -68,7 +61,7 @@ export function BudgetOverview({ month, categories, budgets, spent }: Props) {
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className={`h-full rounded-full ${barColor(used / limit)}`}
+                    className={`h-full rounded-full ${left < 0 ? 'bg-red-600' : 'bg-teal-700'}`}
                     style={{ width: `${Math.min(used / limit, 1) * 100}%` }}
                   />
                 </div>
