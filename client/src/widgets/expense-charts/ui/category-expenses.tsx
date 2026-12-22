@@ -24,7 +24,7 @@ interface Props {
 export function CategoryExpenses({ month, categories, initialTotals }: Props) {
   const { formatMoney } = useMoney();
   const [selected, setSelected] = useState(month);
-  const { data, hasError } = useMonthData([selected], initialTotals, loadTotals);
+  const { data, hasError } = useMonthData(selected, initialTotals, loadTotals);
 
   const rows = data[selected];
   const { slices, total } = getCategorySlices(categories, rows ?? []);

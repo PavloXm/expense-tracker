@@ -34,7 +34,5 @@ export interface TransactionFilter {
   month?: string;
   /** Частина нотатки. */
   search?: string;
-  category_id?: string;
   limit?: number;
-  offset?: number;
 }

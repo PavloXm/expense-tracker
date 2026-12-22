@@ -17,13 +17,12 @@ function createMoney(currency: Currency, rates: Rates | null) {
   const exact = format();
   const round = format({ maximumFractionDigits: 0 });
   const compact = format({ notation: 'compact', maximumFractionDigits: 1 });
+  /** Переводить євро у вибрану валюту. */
   const convert = (euros: number) => Math.round(euros * rate * 100) / 100;
 
   return {
     currency,
     rates,
-    /** Переводить євро у вибрану валюту. */
-    convert,
     formatMoney: (euros: number) => exact.format(convert(euros)),
     formatRoundMoney: (euros: number) => round.format(convert(euros)),
     /** Для вузьких місць: від тисячі скорочує до «1.5K». */
@@ -31,9 +30,6 @@ function createMoney(currency: Currency, rates: Rates | null) {
       const value = convert(euros);
       return (value < 1000 ? round : compact).format(value);
     },
-    /** Для графіків, дані яких уже переведено. */
-    formatConverted: (value: number) => exact.format(value),
-    formatConvertedRound: (value: number) => round.format(value),
   };
 }
 

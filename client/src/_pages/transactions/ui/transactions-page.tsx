@@ -2,7 +2,6 @@ import { getCategories } from '@/entities/category';
 import { getDailyExpenses } from '@/entities/statistics';
 import { getTransactions, MAX_PAGE_SIZE } from '@/entities/transaction';
 import { currentDate, isDate } from '@/shared/lib/month';
-import { TransactionSearch } from '@/widgets/transaction-search';
 import { DayPlanner } from './day-planner';
 
 interface Props {
@@ -21,15 +20,12 @@ export async function TransactionsPage({ searchParams }: Props) {
   ]);
 
   return (
-    <>
-      <DayPlanner
-        month={month}
-        today={today}
-        days={days}
-        categories={categories}
-        transactions={transactions}
-      />
-      <TransactionSearch categories={categories} />
-    </>
+    <DayPlanner
+      month={month}
+      today={today}
+      days={days}
+      categories={categories}
+      transactions={transactions}
+    />
   );
 }

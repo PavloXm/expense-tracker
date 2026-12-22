@@ -15,12 +15,13 @@ export function MonthSummary({ month, income, expense }: Props) {
   const monthName = formatMonthName(month);
 
   return (
-    <dl className="space-y-6">
-      <Headline label={`Expenses in ${monthName}`} value={formatMoney(expense)} />
-      <div className="flex items-baseline justify-between gap-4 border-y border-line py-2">
+    <Headline label={`Expenses in ${monthName}`} value={formatMoney(expense)}>
+      <div>
         <dt>Income in {monthName}</dt>
-        <dd className="font-display text-2xl font-bold">{formatMoney(income)}</dd>
+        <dd className="font-display text-4xl leading-none font-bold sm:text-5xl">
+          {formatMoney(income)}
+        </dd>
       </div>
-    </dl>
+    </Headline>
   );
 }

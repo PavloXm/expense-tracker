@@ -10,10 +10,3 @@ export const CATEGORY_COLORS = [
   '#ec4647',
 ];
 export const FALLBACK_COLOR = '#8f8f8f';
-
-/** Головний колір сайту, той самий, що й --color-accent у globals.css. */
-export const ACCENT_COLOR = '#1f5a3d';
-export const PREVIOUS_COLOR = '#8f8f8f';
-
-export const GRID_COLOR = '#e3e6df';
-export const AXIS_TICK = { fill: '#5c6159', fontSize: 12 };
