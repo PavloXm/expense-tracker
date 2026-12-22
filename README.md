@@ -13,8 +13,8 @@
 Потрібен Node.js 22 або новіший.
 
 1. Створіть проєкт у [Supabase](https://supabase.com).
-2. Відкрийте SQL Editor і виконайте по черзі всі файли з `supabase/migrations/`. Для прикладу даних виконайте `supabase/test-data.sql` після реєстрації користувача.
-3. В Authentication → URL Configuration вкажіть Site URL `http://localhost:3000` і додайте Redirect URL `http://localhost:3000/auth/callback`.
+2. Відкрийте SQL Editor і виконайте по черзі всі файли з `supabase/migrations/`. Для прикладу даних виконайте `supabase/test-data.sql` після створення користувача.
+3. Реєстрації на сайті немає. Створіть користувача в Authentication → Users → Add user і вимкніть «Allow new users to sign up» у налаштуваннях Authentication.
 4. Створіть файли змінних і впишіть URL проєкту та publishable key:
 
    ```sh
@@ -76,4 +76,4 @@ client/
 1. Задеплойте API. Поки адреса клієнта невідома, вкажіть у `CLIENT_URL` значення `http://localhost:3000`.
 2. Задеплойте клієнт, вказавши адресу API в `NEXT_PUBLIC_API_URL`.
 3. Замініть `CLIENT_URL` на адресу клієнта й передеплойте API.
-4. У Supabase змініть Site URL на адресу клієнта та додайте Redirect URL `https://<адреса клієнта>/auth/callback`.
+4. У Supabase в Authentication → URL Configuration змініть Site URL на адресу клієнта.

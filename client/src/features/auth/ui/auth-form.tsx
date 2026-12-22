@@ -8,10 +8,8 @@ import { controlClass, Field } from '@/shared/ui/field';
 
 export function AuthForm() {
   const router = useRouter();
-  const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in');
   const [message, setMessage] = useState('');
   const [pending, setPending] = useState(false);
-  const isSignIn = mode === 'sign-in';
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,21 +22,14 @@ export function AuthForm() {
     setMessage('');
 
     const { auth } = createBrowserSupabase();
-    const { data, error } = isSignIn
-      ? await auth.signInWithPassword(credentials)
-      : await auth.signUp({
-          ...credentials,
-          options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
-        });
+    const { error } = await auth.signInWithPassword(credentials);
 
     setPending(false);
     if (error) {
       setMessage(error.message);
-    } else if (data.session) {
+    } else {
       router.replace('/');
       router.refresh();
-    } else {
-      setMessage('Check your email to confirm your account.');
     }
   }
 
@@ -51,8 +42,7 @@ export function AuthForm() {
         <input
           name="password"
           type="password"
-          autoComplete={isSignIn ? 'current-password' : 'new-password'}
-          minLength={isSignIn ? undefined : 8}
+          autoComplete="current-password"
           required
           className={controlClass}
         />
@@ -61,18 +51,8 @@ export function AuthForm() {
         {message}
       </p>
       <Button type="submit" disabled={pending} className="w-full">
-        {isSignIn ? 'Sign in' : 'Sign up'}
+        Sign in
       </Button>
-      <button
-        type="button"
-        className="w-full text-sm text-slate-600 underline"
-        onClick={() => {
-          setMode(isSignIn ? 'sign-up' : 'sign-in');
-          setMessage('');
-        }}
-      >
-        {isSignIn ? 'Create an account' : 'I already have an account'}
-      </button>
     </form>
   );
 }

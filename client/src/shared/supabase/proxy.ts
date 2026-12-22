@@ -2,7 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { env } from '@/shared/config/env';
 
-const PUBLIC_PATHS = ['/login', '/auth/callback'];
+const LOGIN_PATH = '/login';
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -22,8 +22,8 @@ export async function updateSession(request: NextRequest) {
   // Не додавайте код між createServerClient і getClaims: тут оновлюється сесія.
   const { data } = await supabase.auth.getClaims();
 
-  if (!data && !PUBLIC_PATHS.includes(request.nextUrl.pathname)) {
-    const redirect = NextResponse.redirect(new URL('/login', request.url));
+  if (!data && request.nextUrl.pathname !== LOGIN_PATH) {
+    const redirect = NextResponse.redirect(new URL(LOGIN_PATH, request.url));
     response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
     return redirect;
   }
